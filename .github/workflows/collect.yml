@@ -23,6 +23,9 @@ jobs:
           node-version: 22
       - name: 네이버 블로그 새 글 + 인스타 링크 합치기
         run: node tools/collect.mjs
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
       - name: 바뀐 것이 있으면 저장(사이트에 자동 반영)
         run: |
           rm -f voices.js.bak

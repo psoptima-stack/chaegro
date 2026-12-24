@@ -29,14 +29,31 @@ function normUrl(u) {
   return u.trim();
 }
 
+// 네이버 검색: 공식 검색 API 키가 있으면 API로, 없으면 블로그 검색 화면의 데이터로
+const API_ID = process.env.NAVER_CLIENT_ID, API_SECRET = process.env.NAVER_CLIENT_SECRET;
 async function searchNaver(keyword, page) {
+  if (API_ID && API_SECRET) {
+    const q = new URLSearchParams({ query: keyword, display: 20, start: (page - 1) * 20 + 1, sort: 'date' });
+    const res = await fetch('https://openapi.naver.com/v1/search/blog.json?' + q, {
+      headers: { 'X-Naver-Client-Id': API_ID, 'X-Naver-Client-Secret': API_SECRET },
+    });
+    if (!res.ok) throw new Error('네이버 API 응답 ' + res.status + ' ' + (await res.text()).slice(0, 120));
+    return ((await res.json()).items || []).map(it => {
+      const m = String(it.link).match(/blog\.naver\.com\/([A-Za-z0-9_\-]+)\/(\d+)/) || [];
+      const d = String(it.postdate || '');
+      return { id: m[1], logNo: m[2], title: it.title, desc: it.description, author: it.bloggername,
+        date: d.length === 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}` : '' };
+    }).filter(x => x.id && x.logNo);   // 네이버 블로그 글만
+  }
   const q = new URLSearchParams({ countPerPage: 7, currentPage: page, endDate: '', keyword, orderBy: 'recentdate', startDate: '', type: 'post' });
   const res = await fetch('https://section.blog.naver.com/ajax/SearchList.naver?' + q, {
     headers: { 'User-Agent': UA, Referer: 'https://section.blog.naver.com/Search/Post.naver' },
   });
   if (!res.ok) throw new Error('네이버 응답 ' + res.status);
   const txt = (await res.text()).replace(/^\)\]\}',?\s*/, '');
-  return JSON.parse(txt).result?.searchList || [];
+  return (JSON.parse(txt).result?.searchList || []).map(it => ({
+    id: it.domainIdOrBlogId, logNo: it.logNo, title: it.title, desc: it.contents, author: it.nickName,
+    date: it.addDate ? new Date(it.addDate).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }) : '' }));
 }
 
 // 본문에 채그로가 제대로 나오는지 확인(맛집 목록 글처럼 한 줄 언급은 거름)
@@ -56,6 +73,7 @@ async function main() {
 
   // 1) 네이버 블로그
   const blog = []; let ok = 0, fail = 0;
+  console.log(API_ID && API_SECRET ? '네이버 검색 API 사용' : '네이버 블로그 검색 화면 사용(API 키 없음)');
   for (const kw of KEYWORDS) {
     for (let p = 1; p <= MAX_PAGES; p++) {
       let list;
@@ -63,14 +81,13 @@ async function main() {
       if (!list.length) break;
       let fresh = 0;
       for (const it of list) {
-        const id = it.domainIdOrBlogId, url = `https://blog.naver.com/${id}/${it.logNo}`;
+        const id = it.id, url = `https://blog.naver.com/${id}/${it.logNo}`;
         if (known.has(url) || SKIP_BLOGS.includes(String(id).toLowerCase())) continue;
         known.add(url); fresh++;
-        const title = clean(it.title);
-        if (!(await mentions(id, it.logNo, title + clean(it.contents)))) { console.log('  - 거름(언급 적음): ' + title); continue; }
-        const date = it.addDate ? new Date(it.addDate).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }) : '';
-        const cat = CLUB.test(title + ' ' + clean(it.contents)) ? '독서모임' : '방문';
-        blog.push({ date, line: `${url} | ${title.slice(0, 80)} | ${clean(it.nickName).slice(0, 30)} | ${date} | ${cat}` });
+        const title = clean(it.title), desc = clean(it.desc);
+        if (!(await mentions(id, it.logNo, title + desc))) { console.log('  - 거름(언급 적음): ' + title); continue; }
+        const cat = CLUB.test(title + ' ' + desc) ? '독서모임' : '방문';
+        blog.push({ date: it.date, line: `${url} | ${title.slice(0, 80)} | ${clean(it.author).slice(0, 30)} | ${it.date} | ${cat}` });
         await sleep(300);
       }
       if (!fresh) break;          // 이 쪽이 전부 이미 있는 글이면 더 볼 필요 없음
