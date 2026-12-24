@@ -292,6 +292,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wall a.pic{background:#dfe6df}
 .wall a.pic>svg{display:none}
 .wall a.pic .badge{display:grid;place-items:center;position:absolute;left:5px;bottom:5px;width:24%;height:24%;min-width:16px;min-height:16px;border-radius:28%;background:#03c75a;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.wall .insta a.pic .badge{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
 .wall a.pic .badge svg{width:70%;height:70%}
 .wall a:hover,.wall a:focus-visible{transform:scale(1.22);z-index:2;box-shadow:0 8px 20px rgba(0,0,0,.22)}
 .ico{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:.32em;vertical-align:-.2em}

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VOICES = path.join(ROOT, 'voices.js');
@@ -112,6 +113,12 @@ async function main() {
     ig.push(`${url} | ${title} |  | ${today} | ${cat}`);
   }
 
+  // 2-2) 인스타그램 공식 API(@check_grow 비즈니스 계정): 최근 24시간 #채그로 게시물 + 사진
+  if (process.env.IG_TOKEN) {
+    try { (await instagramApi(known)).forEach(l => ig.push(l)); }
+    catch (e) { console.log('  ! 인스타 API 실패: ' + e.message); }
+  } else console.log('인스타 API 키 없음(IG_TOKEN): 붙여 넣은 링크만 합칩니다');
+
   if (!blog.length && !ig.length) { console.log('\n새로 올라온 후기가 없습니다.'); return; }
 
   // 3) voices.js 맨 위(목록 시작 바로 다음)에 새 묶음 추가: 새 글이 아이콘 벽 앞쪽에 옴
@@ -126,6 +133,64 @@ async function main() {
 
   console.log(`\n추가 완료: 블로그 ${blog.length}개, 인스타 ${ig.length}개`);
   blog.slice(0, 20).forEach(b => console.log('  + ' + b.line.split(' | ').slice(1, 3).join(' / ')));
+}
+
+// ── 인스타그램 Graph API ─────────────────────────────────────
+const GRAPH = 'https://graph.facebook.com/v21.0';
+const IG_TAGS = ['채그로'];
+async function graph(pathq, params = {}) {
+  const q = new URLSearchParams({ ...params, access_token: process.env.IG_TOKEN });
+  const res = await fetch(`${GRAPH}/${pathq}?${q}`);
+  const j = await res.json();
+  if (j.error) throw new Error(j.error.message);
+  return j;
+}
+// 사진을 200px 정사각형으로 줄여 img/voices/에 저장(인스타 사진 주소는 며칠 뒤 만료되므로)
+async function saveThumb(src, name) {
+  if (!src) return '';
+  const dir = path.join(ROOT, 'img', 'voices'); fs.mkdirSync(dir, { recursive: true });
+  const tmp = path.join(dir, name + '.tmp'), out = path.join(dir, name + '.jpg');
+  try {
+    fs.writeFileSync(tmp, Buffer.from(await (await fetch(src)).arrayBuffer()));
+    const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', tmp, '-vf',
+      'scale=200:200:force_original_aspect_ratio=increase,crop=200:200', '-q:v', '5', out]);
+    return r.status === 0 ? `img/voices/${name}.jpg` : '';
+  } catch { return ''; } finally { fs.rmSync(tmp, { force: true }); }
+}
+async function instagramApi(known) {
+  let uid = process.env.IG_USER_ID;
+  if (!uid) {   // 토큰으로 연결된 인스타 비즈니스 계정 번호 찾기
+    const me = await graph('me', { fields: 'instagram_business_account' }).catch(() => ({}));
+    uid = me.instagram_business_account?.id;
+    if (!uid) {
+      const pages = await graph('me/accounts', { fields: 'instagram_business_account' });
+      uid = pages.data?.find(p => p.instagram_business_account)?.instagram_business_account.id;
+    }
+    if (!uid) throw new Error('토큰에 연결된 인스타그램 비즈니스 계정을 찾지 못했습니다');
+  }
+  const out = [];
+  for (const tag of IG_TAGS) {
+    const h = await graph('ig_hashtag_search', { user_id: uid, q: tag });
+    const hid = h.data?.[0]?.id; if (!hid) continue;
+    for (const edge of ['recent_media', 'top_media']) {
+      const r = await graph(`${hid}/${edge}`, { user_id: uid, limit: 50,
+        fields: 'id,permalink,media_type,media_url,caption,timestamp,children{media_url,media_type}' });
+      for (const m of r.data || []) {
+        const url = normUrl(m.permalink || ''); if (!/instagram\.com/.test(url) || known.has(url)) continue;
+        known.add(url);
+        const cap = String(m.caption || '');
+        const pic = m.media_type === 'CAROUSEL_ALBUM'
+          ? (m.children?.data || []).find(c => c.media_type === 'IMAGE')?.media_url : (m.media_type === 'IMAGE' ? m.media_url : '');
+        const code = (url.match(/\/(?:p|reel)\/([\w-]+)/) || [])[1] || m.id;
+        const img = await saveThumb(pic, 'ig-' + code);
+        const title = clean(cap.split('\n')[0]).slice(0, 60);
+        const date = m.timestamp ? new Date(m.timestamp).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }) : today;
+        out.push(`${url} | ${title} |  | ${date} | ${CLUB.test(cap) ? '독서모임' : '방문'} | ${img}`);
+      }
+    }
+  }
+  console.log(`인스타 API: 새 게시물 ${out.length}개`);
+  return out;
 }
 
 const IG_HELP = `# 인스타그램 앱에서 #채그로 를 검색해 방문 후기 게시물 주소를 한 줄에 하나씩 붙여 넣으세요.
