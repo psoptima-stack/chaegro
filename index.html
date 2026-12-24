@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>채그로 Check &amp; Grow · 강이 보이는 자리에서, 책을 펼치다</title>
+<meta name="description" content="마포나루 곁, 한강이 내려다보이는 책의 집 채그로. 서점과 루프탑, 북카페, 가든, 토요아침 독서모임과 모임공간 대여.">
+<meta property="og:title" content="채그로 Check & Grow">
+<meta property="og:description" content="강이 보이는 자리에서, 책을 펼치다. 마포나루 곁 책의 집.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#story">본문 바로가기</a>
+
+<!-- 머리: 첫 화면에서는 투명, 스크롤하면 종이색 -->
+<header class="top" id="top">
+  <a class="logo" href="#top" aria-label="채그로 처음으로"><b>채그로</b><i>Check &amp; Grow</i></a>
+  <nav class="nav" aria-label="주 메뉴">
+    <a href="#story">이야기</a>
+    <a href="#places">공간</a>
+    <a href="#experience">경험</a>
+    <a href="#bookclub">독서모임</a>
+    <a href="#voices">방문객</a>
+    <a href="#visit">방문 안내</a>
+  </nav>
+  <a class="top-cta" href="#visit">방문 계획하기</a>
+  <button class="menu" aria-label="메뉴 열기" aria-expanded="false"><i></i></button>
+</header>
+
+<main>
+
+<!-- 1. 첫 화면: 와, 여기가 어디지? -->
+<section class="hero" aria-label="채그로">
+  <div class="hero-media" data-photo="hero.jpg">
+    <video class="hero-video" muted loop playsinline preload="metadata" poster="img/hero.jpg" aria-hidden="true">
+      <source src="img/hero.mp4" type="video/mp4">
+    </video>
+    <span class="ph-label">hero.mp4 · 한강 풍경 영상 (없으면 hero.jpg)</span>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-txt">
+    <p class="kicker">Mapo · Hangang · Since 2019</p>
+    <h1>강이 보이는 자리에서,<br>책을 펼치다</h1>
+  </div>
+  <div class="hero-foot">
+    <span>서울 마포 · 마포나루 곁 9층 건물</span>
+    <a class="scroll" href="#story">아래로<i></i></a>
+    <button class="vid-btn" id="vidBtn" aria-label="영상 정지" hidden>❚❚</button>
+  </div>
+</section>
+
+<!-- 2. 의미와 철학: 이런 곳이 있었구나 -->
+<section class="story" id="story">
+  <div class="wrap">
+    <p class="eyebrow">Our Story</p>
+  </div>
+  <div class="wrap chapters">
+    <article class="chapter rv">
+      <figure class="ph tall" data-photo="story-1.jpg"><span class="ph-label">story-1.jpg · 마포나루 / 옛 한강</span></figure>
+      <span class="no">01</span>
+      <h2>나루터의 기억</h2>
+      <p>사람과 물건이 오가던 한강의 나루, 마포. 채그로는 그 길목에 자리합니다.</p>
+    </article>
+    <article class="chapter rv">
+      <figure class="ph tall" data-photo="story-2.jpg"><span class="ph-label">story-2.jpg · 창밖의 한강</span></figure>
+      <span class="no">02</span>
+      <h2>강에서 생각하다</h2>
+      <p>흐르는 물을 바라보는 동안 생각도 천천히 흐릅니다. 쉼과 영감은 그렇게 시작됩니다.</p>
+    </article>
+    <article class="chapter rv">
+      <figure class="ph tall" data-photo="story-3.jpg"><span class="ph-label">story-3.jpg · 책을 펼친 손</span></figure>
+      <span class="no">03</span>
+      <h2>책으로, 우리에게로</h2>
+      <p>좋은 책과 좋은 대화가 오가는 아늑한 자리. 혼자 왔다가 함께 머무는 곳입니다.</p>
+    </article>
+  </div>
+  <div class="wrap">
+    <blockquote class="manifesto-wrap rv"><p class="manifesto" id="manifesto">사람과 물건이 오가던 마포나루. 그 나루터 곁에서 이제는 책과 대화가 오갑니다. 강을 바라보며 잠시 멈추고, 한 권을 펼치고, 낯선 사람과 같은 문장을 나누는 곳. 채그로는 그런 시간을 위해 지은 집입니다.</p></blockquote>
+  </div>
+</section>
+
+<!-- 3. 장소 탐색: 여기는 꼭 가보고 싶다 (건물 단면을 따라 층별로 둘러보기) -->
+<section class="places" id="places">
+  <div class="wrap places-hd">
+    <p class="eyebrow">Explore</p>
+    <h2>한 층씩 올라가며<br>둘러보세요</h2>
+    <p class="lead">3층의 도서관에서 9층의 루프탑까지. 층마다 머무는 방식이 다릅니다.</p>
+  </div>
+  <div class="wrap explore">
+    <ol class="building" role="tablist" aria-label="층 선택">
+      <li><button role="tab" aria-selected="true" aria-controls="floorView" data-floor="0"><b>9F</b><span>서점 · 루프탑</span></button></li>
+      <li><button role="tab" aria-selected="false" aria-controls="floorView" data-floor="1"><b>8F</b><span>북카페 · 라운지</span></button></li>
+      <li><button role="tab" aria-selected="false" aria-controls="floorView" data-floor="2"><b>7F</b><span>플라자</span></button></li>
+      <li><button role="tab" aria-selected="false" aria-controls="floorView" data-floor="3"><b>6F</b><span>가든 · 가든방</span></button></li>
+      <li class="gap" aria-hidden="true"><span>4F – 5F</span></li>
+      <li><button role="tab" aria-selected="false" aria-controls="floorView" data-floor="4"><b>3F</b><span>영어도서관</span></button></li>
+      <li class="ground" aria-hidden="true"><span>마포대로4다길 31</span></li>
+    </ol>
+    <div class="floor-view" id="floorView" role="tabpanel" aria-live="polite">
+      <figure class="ph wide" id="floorPhoto" data-photo="floor-9f.jpg"><span class="ph-label">floor-9f.jpg</span></figure>
+      <div class="floor-info">
+        <p class="floor-no" id="floorNo">9F</p>
+        <h3 id="floorName">서점 · 루프탑</h3>
+        <p id="floorDesc">책으로 둘러싸인 서점과 한강 바람이 드는 루프탑. 토요일 아침에는 독서모임이 열립니다.</p>
+        <dl>
+          <dt>머무는 법</dt><dd id="floorDo">책 고르기 · 루프탑에서 강 바라보기 · 토요아침 독서모임</dd>
+          <dt>대관</dt><dd id="floorCap">최대 50명</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 현장 경험: 나도 직접 경험하고 싶다 -->
+<section class="experience" id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2 class="sec-title">이곳에서 보내는 시간</h2>
+  </div>
+  <div class="wrap exp-grid">
+    <article class="exp rv">
+      <figure class="ph" data-photo="exp-bookclub.jpg"><span class="ph-label">exp-bookclub.jpg · 독서모임 현장</span></figure>
+      <p class="when">매월 1–4주 토요일 · 08:00</p>
+      <h3>토요아침 독서모임</h3>
+      <p>한 달에 네 번, 테마를 바꿔 가며 한 권씩 읽습니다. 발제자의 책 소개 30분, 자유 토론 60분.</p>
+      <ul class="tags"><li>마음공부·철학</li><li>문학</li><li>재테크</li><li>인문과학·역사</li></ul>
+      <a class="link" href="https://docs.google.com/forms/d/e/1FAIpQLSezq5g7Ww33g6GaUnMp0XEsYSrkZRm7r8LiiKmZPfLw_uAMRw/viewform" target="_blank" rel="noopener">참여 신청 · 1회 15,000원 ↗</a>
+    </article>
+    <article class="exp rv">
+      <figure class="ph" data-photo="exp-cafe.jpg"><span class="ph-label">exp-cafe.jpg · 북카페 창가</span></figure>
+      <p class="when">매일 · 09:30 – 21:30</p>
+      <h3>강이 보이는 북카페</h3>
+      <p>창가 자리에서 커피 한 잔과 책 한 권. 약속 없이 들러 원하는 만큼 머물다 가세요.</p>
+      <ul class="tags"><li>8F 북카페</li><li>9F 서점</li></ul>
+      <a class="link" href="#visit">오시는 길 보기</a>
+    </article>
+    <article class="exp rv">
+      <figure class="ph" data-photo="exp-rental.jpg"><span class="ph-label">exp-rental.jpg · 모임·행사 장면</span></figure>
+      <p class="when">예약제 · 6명부터 80명까지</p>
+      <h3>나만의 모임, 우리만의 행사</h3>
+      <p>소모임과 세미나, 북토크와 네트워킹까지. 다섯 개 층에서 모임의 크기에 맞는 자리를 고르세요.</p>
+      <ul class="tags"><li>5시간 이상 10% 할인</li><li>대관 고객 음료 10% 할인</li></ul>
+      <a class="link" href="https://smartstore.naver.com/checkngrow" target="_blank" rel="noopener">대관 신청 ↗</a>
+    </article>
+  </div>
+</section>
+
+<!-- 4-2. 독서모임: 이달의 책(관리자가 admin.html에서 올림) + 안내 + 누구나 쓰는 후기 -->
+<section class="club" id="bookclub">
+  <div class="wrap">
+    <p class="eyebrow">Saturday Morning Book Club</p>
+    <h2 class="sec-title">토요일 아침 8시,<br>한 권의 책</h2>
+  </div>
+  <div class="wrap club-grid">
+    <div class="month-card rv" aria-live="polite">
+      <div class="month-nav">
+        <button id="mPrev" aria-label="이전 달">‹</button>
+        <p><b id="mLabel">이달의 책</b><span id="mTitle"></span></p>
+        <button id="mNext" aria-label="다음 달">›</button>
+      </div>
+      <div class="month-body">
+        <figure class="poster" id="mPoster"><span>포스터 준비 중</span></figure>
+        <div>
+          <p class="m-note" id="mNote"></p>
+          <ol class="m-books" id="mBooks"></ol>
+        </div>
+      </div>
+    </div>
+    <div class="club-info rv">
+      <ul class="themes">
+        <li><b>1주</b>마음공부·철학</li><li><b>2주</b>문학</li><li><b>3주</b>재테크</li><li><b>4주</b>인문과학·역사</li>
+      </ul>
+      <ol class="flow">
+        <li><b>08:00</b>발제자의 책 소개 <small>인스타그램 라이브 30분</small></li>
+        <li><b>08:30</b>자유 토론 <small>발제문을 따라 60분</small></li>
+        <li><b>09:30</b>마무리 <small>9층 서점 · 루프탑</small></li>
+      </ol>
+      <table class="fee">
+        <caption class="skip">참가비</caption>
+        <tr><th scope="row">1회</th><td>15,000원</td></tr>
+        <tr><th scope="row">1개월 (4회)</th><td>50,000원</td></tr>
+        <tr><th scope="row">3개월 (12회)</th><td>120,000원</td></tr>
+        <tr><th scope="row">6개월 (24회)</th><td>220,000원</td></tr>
+        <tr><th scope="row">1년 (48회)</th><td>350,000원</td></tr>
+      </table>
+      <p class="fine">책을 다 읽지 못해도 괜찮습니다. 읽은 만큼 나누면 됩니다.<br>하나은행 1233-5588-999 입금 또는 현장 결제 · 불참 시 환불되지 않습니다.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSezq5g7Ww33g6GaUnMp0XEsYSrkZRm7r8LiiKmZPfLw_uAMRw/viewform" target="_blank" rel="noopener">참여 신청하기 ↗</a>
+    </div>
+  </div>
+
+  <!-- 지난 7년의 책: 포스터 아카이브 (목록은 js/archive-data.js) -->
+  <div class="wrap archive" id="archive">
+    <div class="cr-hd">
+      <h3>지난 7년의 책 <b id="arCount">0</b></h3>
+      <div class="ar-years" id="arYears" role="tablist" aria-label="연도"></div>
+    </div>
+    <p class="wall-note">2020년부터 매주 토요일 함께 읽은 책 <b id="arBookCount"></b>권. 포스터를 누르면 크게 보고 책 목록도 볼 수 있어요.</p>
+    <div class="ar-search"><input type="search" id="arSearch" placeholder="읽었던 책을 찾아보세요 · 제목이나 저자" aria-label="지난 책 검색"><span id="arHits" aria-live="polite"></span></div>
+    <ul class="ar-grid" id="arGrid"></ul>
+    <ol class="ar-results" id="arResults" hidden></ol>
+  </div>
+
+  <div class="wrap club-reviews">
+    <div class="cr-hd">
+      <h3>독서모임 후기 <b id="crCount">0</b></h3>
+      <button class="btn" id="crWrite">후기 쓰기</button>
+    </div>
+    <p class="wall-note">누구나 쓸 수 있어요. 글을 고치거나 지울 때 쓸 비밀번호만 정해 주세요.</p>
+    <ul class="cr-list" id="crList"></ul>
+    <button class="link cr-more" id="crMore" hidden>후기 더 보기</button>
+  </div>
+</section>
+
+<!-- 포스터 크게 보기 -->
+<dialog class="viewer" id="arView" aria-label="포스터 크게 보기">
+  <button class="v-x" data-close aria-label="닫기">×</button>
+  <button class="v-nav v-prev" id="arPrev" aria-label="이전 포스터">‹</button>
+  <div class="v-body">
+    <figure><img id="arImg" alt=""><figcaption><b id="arLabel"></b><span id="arPage"></span></figcaption></figure>
+    <aside class="v-books"><h4>이 시기에 읽은 책</h4><ol id="arBooks"></ol></aside>
+  </div>
+  <button class="v-nav v-next" id="arNext" aria-label="다음 포스터">›</button>
+</dialog>
+
+<!-- 후기 쓰기 -->
+<dialog class="dlg" id="crDlg" aria-labelledby="crDlgTitle">
+  <form method="dialog" id="crForm" novalidate>
+    <h3 id="crDlgTitle">독서모임 후기 쓰기</h3>
+    <div class="row2">
+      <label>이름(별명)<input name="author" maxlength="20" required autocomplete="nickname"></label>
+      <label>비밀번호 <small>고치기·지우기용</small><input name="password" type="password" minlength="4" maxlength="30" required autocomplete="new-password"></label>
+    </div>
+    <div class="row2">
+      <label>모임 날짜<input name="date" type="date" required></label>
+      <label>테마<select name="theme" id="crTheme"></select></label>
+    </div>
+    <label>읽은 책<input name="book" maxlength="60" required placeholder="책 제목"></label>
+    <label>제목<input name="title" maxlength="60" required></label>
+    <fieldset class="rating"><legend>별점</legend>
+      <label><input type="radio" name="rating" value="5" checked>★★★★★</label>
+      <label><input type="radio" name="rating" value="4">★★★★</label>
+      <label><input type="radio" name="rating" value="3">★★★</label>
+    </fieldset>
+    <label>후기<textarea name="body" rows="7" maxlength="2000" required placeholder="기억에 남는 문장, 나눈 이야기, 처음 오는 분께 하고 싶은 말"></textarea></label>
+    <p class="err" id="crErr" role="alert"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>취소</button>
+      <button type="submit" class="btn" id="crSubmit">올리기</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 후기 읽기 -->
+<dialog class="dlg" id="crView" aria-labelledby="crViewTitle">
+  <div id="crViewBody"></div>
+  <div class="dlg-actions">
+    <button type="button" class="btn ghost" id="crDel" hidden>삭제</button>
+    <button type="button" class="btn" data-close>닫기</button>
+  </div>
+</dialog>
+
+<!-- 5. 방문객의 사진과 이야기: 나도 저기 있고 싶다 -->
+<section class="voices" id="voices">
+  <div class="wrap voices-hd">
+    <div>
+      <p class="eyebrow">Voices</p>
+      <h2 class="sec-title">이곳에 머문 사람들</h2>
+    </div>
+    <p class="count"><b>1,068</b>개의 후기가<br>쌓였습니다</p>
+  </div>
+  <div class="wrap gallery">
+    <figure class="ph g1 rv" data-photo="visitor-1.jpg"><span class="ph-label">visitor-1.jpg</span></figure>
+    <blockquote class="quote q1 rv">
+      <p>[후기 인용 자리] 후기 게시판에서 고른 한 문장을 넣어 주세요.</p>
+      <cite>— 독서모임 참여자</cite>
+    </blockquote>
+    <figure class="ph g2 rv" data-photo="visitor-2.jpg"><span class="ph-label">visitor-2.jpg</span></figure>
+    <figure class="ph g3 rv" data-photo="visitor-3.jpg"><span class="ph-label">visitor-3.jpg</span></figure>
+    <figure class="ph g4 rv" data-photo="visitor-4.jpg"><span class="ph-label">visitor-4.jpg</span></figure>
+    <blockquote class="quote q2 rv">
+      <p>[후기 인용 자리] 공간이나 북카페에 대한 방문객의 한 문장을 넣어 주세요.</p>
+      <cite>— 북카페 방문객</cite>
+    </blockquote>
+    <figure class="ph g5 rv" data-photo="visitor-5.jpg"><span class="ph-label">visitor-5.jpg</span></figure>
+    <figure class="ph g6 rv" data-photo="visitor-6.jpg"><span class="ph-label">visitor-6.jpg</span></figure>
+  </div>
+  <!-- 블로그·인스타 후기 아이콘 벽: 목록은 voices.js 에서 관리 -->
+  <div class="wrap wall-wrap">
+    <div class="wall-hd">
+      <h3><span class="ico blog" data-ico="blog"></span> 블로그와 <span class="ico insta" data-ico="insta"></span> 인스타그램에 남겨진 이야기 <b id="wallCount">0</b></h3>
+      <div class="wall-filter" role="group" aria-label="후기 종류">
+        <button aria-pressed="true" data-type="all">전체</button>
+        <button aria-pressed="false" data-type="blog"><span class="ico blog" data-ico="blog"></span>블로그</button>
+        <button aria-pressed="false" data-type="insta"><span class="ico insta" data-ico="insta"></span>인스타그램</button>
+        <button aria-pressed="false" data-type="club">독서모임</button>
+      </div>
+    </div>
+    <p class="wall-note">아이콘을 누르면 후기가 작은 새 창으로 열립니다. 이 페이지는 그대로 남아 있어요. <span id="wallSample" hidden>· 지금 보이는 아이콘은 <b>예시</b>입니다.</span></p>
+    <ul class="wall" id="wall"></ul>
+    <div class="wall-tip" id="wallTip" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="wrap voices-cta">
+    <a class="btn" href="https://checkngrow-mo2.imweb.me/6tcu2s2g" target="_blank" rel="noopener">후기 모두 읽기 ↗</a>
+    <a class="btn ghost" href="https://www.instagram.com/check_grow/" target="_blank" rel="noopener">인스타그램 @check_grow ↗</a>
+  </div>
+</section>
+
+<!-- 6. 지도, 교통, 일정, 예약: 언제 가볼까? -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <p class="eyebrow">Plan Your Visit</p>
+    <h2 class="sec-title">언제 오시겠어요?</h2>
+  </div>
+  <div class="wrap visit-grid">
+    <div class="v-col map-col">
+      <div class="map">
+        <iframe title="채그로 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EB%A7%88%ED%8F%AC%EA%B5%AC+%EB%A7%88%ED%8F%AC%EB%8C%80%EB%A1%9C4%EB%8B%A4%EA%B8%B8+31&amp;z=16&amp;output=embed"></iframe>
+      </div>
+      <p class="addr">서울특별시 마포구 마포대로4다길 31</p>
+      <div class="maplinks">
+        <a href="https://place.map.kakao.com/2072126681" target="_blank" rel="noopener">카카오맵 ↗</a>
+        <a href="https://naver.me/56R6OkJX" target="_blank" rel="noopener">네이버지도 ↗</a>
+        <a href="https://maps.app.goo.gl/kaJrimHSvyvPkhZBA" target="_blank" rel="noopener">구글지도 ↗</a>
+      </div>
+    </div>
+    <div class="v-col">
+      <h3>오시는 길</h3>
+      <dl class="rows">
+        <!-- TODO: 가까운 역 출구와 걸어서 걸리는 시간, 주차 안내를 확인해서 넣어 주세요 -->
+        <dt>지하철</dt><dd>5호선 마포역 인근 <small>(출구·도보 시간 확인 필요)</small></dd>
+        <dt>주차</dt><dd>방문 전 대표전화로 문의 <small>(확인 필요)</small></dd>
+      </dl>
+      <h3>시간</h3>
+      <dl class="rows">
+        <dt>영업</dt><dd>매일 09:30 – 21:30</dd>
+        <dt>독서모임</dt><dd>매월 1–4주 토요일 08:00 – 09:30</dd>
+        <dt>다음 모임</dt><dd id="nextMeet">—</dd>
+      </dl>
+    </div>
+    <div class="v-col">
+      <h3>예약 · 문의</h3>
+      <ul class="book">
+        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSezq5g7Ww33g6GaUnMp0XEsYSrkZRm7r8LiiKmZPfLw_uAMRw/viewform" target="_blank" rel="noopener"><b>독서모임 신청</b><span>구글폼 작성 후 참가비 입금</span></a></li>
+        <li><a href="https://smartstore.naver.com/checkngrow" target="_blank" rel="noopener"><b>공간 대관 예약</b><span>네이버 스마트스토어</span></a></li>
+        <li><a href="tel:02-711-2188"><b>대표전화</b><span>02-711-2188</span></a></li>
+        <li><a href="tel:02-706-8885"><b>독서모임 문의</b><span>02-706-8885</span></a></li>
+        <li><a href="tel:010-2136-0306"><b>대관 문의</b><span>010-2136-0306 · 평일 10–19시</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="#top"><b>채그로</b><i>Check &amp; Grow</i></a>
+    <nav class="foot-links" aria-label="바로가기">
+      <a href="https://checkngrow-mo2.imweb.me/aq30oh2a" target="_blank" rel="noopener">도서 리스트</a>
+      <a href="https://checkngrow-mo2.imweb.me/6tcu2s2g" target="_blank" rel="noopener">모임 후기</a>
+      <a href="https://checkngrow-mo2.imweb.me/46" target="_blank" rel="noopener">대관 가격표</a>
+      <a href="https://checkngrow-mo2.imweb.me/28" target="_blank" rel="noopener">공지사항</a>
+      <a href="https://blog.naver.com/checkngrow" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.instagram.com/check_grow/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="admin.html">관리자</a>
+    </nav>
+    <p class="biz">상호 채그로 Check &amp; Grow · 사업자등록번호 724-18-00173 · 서울특별시 마포구 마포대로4다길 31 · 대표전화 02-711-2188</p>
+    <p class="copy">© 2026 채그로 Check &amp; Grow</p>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 버튼 -->
+<nav class="dock" id="dock" aria-label="빠른 예약">
+  <a href="#visit">오시는 길</a>
+  <a class="fill" href="https://docs.google.com/forms/d/e/1FAIpQLSezq5g7Ww33g6GaUnMp0XEsYSrkZRm7r8LiiKmZPfLw_uAMRw/viewform" target="_blank" rel="noopener">독서모임 신청</a>
+</nav>
+
+<script src="voices.js"></script>
+<script src="js/reviews-store.js"></script>
+<script src="js/booklist-store.js"></script>
+<script src="js/club.js"></script>
+<script src="js/archive-data.js"></script>
+<script src="js/archive-books.js"></script>
+<script src="js/archive.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

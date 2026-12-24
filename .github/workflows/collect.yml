@@ -1,0 +1,44 @@
+name: 방문 후기 수집
+
+on:
+  schedule:
+    - cron: '0 20 * * *'   # 매일 오전 5시(한국 시간) = 20:00 UTC
+  workflow_dispatch:        # Actions 탭에서 "Run workflow"로 언제든 직접 실행
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 네이버 블로그 새 글 + 인스타 링크 합치기
+        run: node tools/collect.mjs
+      - name: 바뀐 것이 있으면 저장(사이트에 자동 반영)
+        run: |
+          rm -f voices.js.bak
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "chaegro-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "방문 후기 수집 $(TZ=Asia/Seoul date +%F)"
+            git push
+          else
+            echo "새 후기 없음"
+          fi
+
+  deploy:
+    needs: collect
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      pages: write
+      id-token: write

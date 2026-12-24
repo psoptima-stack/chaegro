@@ -1,0 +1,108 @@
+// 독서모임 섹션: 이달의 책(관리자가 admin.html에서 올림) + 누구나 쓰는 후기
+(function(){
+const $=id=>document.getElementById(id);
+if(!$('bookclub')||!window.BookListStore||!window.ReviewStore) return;
+const B=BookListStore, R=ReviewStore, {esc}=ReviewUI;
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=ymd(new Date()), thisMonth=today.slice(0,7);
+
+/* ── 이달의 책 ── */
+let months=[], mi=0, posterURL='';
+function nextMeetingDate(books){ return (books||[]).map(b=>b.date).filter(d=>d&&d>=today).sort()[0]||''; }
+function renderMonth(){
+  const m=months[mi];
+  $('mPrev').disabled=mi>=months.length-1; $('mNext').disabled=mi<=0;
+  if(posterURL){URL.revokeObjectURL(posterURL); posterURL='';}
+  const poster=$('mPoster'), list=$('mBooks');
+  if(!m){
+    $('mLabel').textContent='이달의 책'; $('mTitle').textContent=''; $('mNote').textContent='';
+    poster.innerHTML='<span>포스터 준비 중</span>';
+    list.innerHTML='<li class="m-empty">이달의 책을 준비하고 있어요.</li>'; return;
+  }
+  const [y,mo]=m.month.split('-');
+  $('mLabel').textContent=`${y}년 ${+mo}월의 책`;
+  $('mTitle').textContent=(m.title||'')+(m.sample?' · 예시':'');
+  $('mNote').textContent=m.note||'';
+  if(m.poster){
+    posterURL=URL.createObjectURL(m.poster);
+    poster.innerHTML=`<img src="${posterURL}" alt="${esc(y+'년 '+(+mo)+'월 독서모임 포스터')}">`;
+  } else poster.innerHTML='<span>포스터 준비 중</span>';
+  const next=nextMeetingDate(m.books);
+  list.innerHTML=(m.books||[]).length?m.books.map(b=>{
+    const d=b.date?b.date.slice(5).replace('-','.'):'';
+    return `<li class="${b.date&&b.date===next?'next':''}"><time datetime="${esc(b.date||'')}">${d}<small>${esc(b.theme||'')}</small></time>
+      <div><b>${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">${esc(b.title)}</a>`:esc(b.title)}</b><span>${esc(b.author||'')}</span></div></li>`;
+  }).join(''):'<li class="m-empty">책 목록을 준비하고 있어요.</li>';
+}
+B.months().then(all=>{
+  months=all.filter(m=>m.month<=thisMonth); // 미래 달은 미리 올려 둬도 그달이 되면 보임
+  if(!months.length) months=all;
+  mi=0; renderMonth();
+}).catch(()=>renderMonth());
+$('mPrev').onclick=()=>{if(mi<months.length-1){mi++; renderMonth();}};
+$('mNext').onclick=()=>{if(mi>0){mi--; renderMonth();}};
+
+/* ── 독서모임 후기 ── */
+const list=$('crList'), more=$('crMore'); let shown=6, all=[];
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function renderReviews(){
+  $('crCount').textContent=all.length;
+  list.innerHTML=all.slice(0,shown).map(r=>`<li><button type="button" data-id="${esc(r.id)}">
+    <span class="cr-top"><span>${esc(r.theme)}</span><span class="st" aria-label="별점 ${r.rating}점">${stars(r.rating)}</span></span>
+    <h4>${esc(r.title)}${r.sample?'<span class="sample">예시</span>':''}</h4>
+    <span class="bk">『${esc(r.book)}』</span>
+    <span class="ex">${esc(r.body.replace(/\s+/g,' ').slice(0,140))}</span>
+    <span class="mt">${esc(r.author)} · ${r.date.replaceAll('-','.')}</span></button></li>`).join('')
+    ||'<li class="m-empty">아직 후기가 없어요. 첫 후기를 남겨 주세요.</li>';
+  more.hidden=all.length<=shown;
+}
+const load=()=>R.list({sort:'new'}).then(l=>{all=l; renderReviews();});
+load();
+more.onclick=()=>{shown+=6; renderReviews();};
+
+// 닫기 버튼
+document.querySelectorAll('.dlg [data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+
+// 쓰기
+const dlg=$('crDlg'), form=$('crForm');
+$('crTheme').innerHTML=R.THEMES.map(t=>`<option>${t}</option>`).join('')+'<option>자유</option>';
+$('crWrite').onclick=()=>{
+  form.reset(); $('crErr').textContent='';
+  const d=new Date(); d.setDate(d.getDate()-((d.getDay()+1)%7)); // 가장 최근 토요일
+  form.date.value=ymd(d);
+  const wk=Math.ceil(d.getDate()/7); if(wk<=4) form.theme.value=R.THEMES[wk-1];
+  dlg.showModal(); form.author.focus();
+};
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(form));
+  const miss=['author','password','date','book','title','body'].find(k=>!String(f[k]||'').trim());
+  if(miss){ $('crErr').textContent='빈 칸을 모두 채워 주세요.'; form[miss].focus(); return; }
+  if(f.password.length<4){ $('crErr').textContent='비밀번호는 4자 이상으로 정해 주세요.'; form.password.focus(); return; }
+  $('crSubmit').disabled=true;
+  try{ await R.create(f); dlg.close(); shown=Math.max(shown,6); await load(); list.querySelector('button')?.focus(); }
+  catch(_){ $('crErr').textContent='저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'; }
+  finally{ $('crSubmit').disabled=false; }
+});
+
+// 읽기·삭제
+const view=$('crView'); let viewing=null;
+list.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-id]'); if(!b) return;
+  const r=await R.get(b.dataset.id,{countView:true}); if(!r) return;
+  viewing=r;
+  $('crViewBody').innerHTML=`<p class="cr-top" style="color:var(--brass)"><span>${esc(r.theme)}</span><span>${stars(r.rating)}</span></p>
+    <h3 id="crViewTitle">${esc(r.title)}</h3>
+    <p class="v-meta">${esc(r.author)} · 모임일 ${r.date.replaceAll('-','.')} · 조회 ${r.views}</p>
+    <p class="v-book">『${esc(r.book)}』</p>
+    <div class="v-body">${esc(r.body)}</div>`;
+  $('crDel').hidden=!r.pw;
+  view.showModal();
+});
+$('crDel').onclick=async()=>{
+  if(!viewing) return;
+  const pw=prompt('후기를 쓸 때 정한 비밀번호를 입력해 주세요.'); if(pw===null) return;
+  if(await R.remove(viewing.id,pw)){ view.close(); load(); } else alert('비밀번호가 맞지 않습니다.');
+};
+})();

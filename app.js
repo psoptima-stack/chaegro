@@ -1,0 +1,224 @@
+// 채그로 v2 · 장소 브랜딩 시안
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IMG='img/';
+
+/* ── 사진 자동 채우기: img 폴더에 정해진 이름의 파일이 있으면 그 자리에 넣음 ── */
+function fillPhoto(el,name){
+  el.classList.remove('has-photo'); el.style.backgroundImage='';
+  const im=new Image();
+  im.onload=()=>{ if(el.dataset.photo!==name) return; el.style.backgroundImage=`url("${IMG}${name}")`; el.classList.add('has-photo'); };
+  im.src=IMG+name;
+}
+$$('[data-photo]').forEach(el=>fillPhoto(el,el.dataset.photo));
+
+/* ── 첫 화면 영상: hero.mp4가 있으면 재생(움직임 줄이기 설정이면 재생 안 함) ── */
+const media=$('.hero-media'), video=$('.hero-video'), vidBtn=$('#vidBtn');
+if(video&&!reduce){
+  video.addEventListener('canplay',()=>{
+    media.classList.add('has-video'); vidBtn.hidden=false;
+    video.play().catch(()=>{});
+  },{once:true});
+  video.load();
+  vidBtn.onclick=()=>{
+    if(video.paused){video.play(); vidBtn.textContent='❚❚'; vidBtn.setAttribute('aria-label','영상 정지');}
+    else{video.pause(); vidBtn.textContent='▶'; vidBtn.setAttribute('aria-label','영상 재생');}
+  };
+  // 화면 밖에서는 멈춤
+  new IntersectionObserver(es=>{
+    if(!media.classList.contains('has-video')||vidBtn.textContent==='▶') return;
+    es[0].isIntersecting?video.play().catch(()=>{}):video.pause();
+  }).observe(media);
+}
+
+/* ── 머리: 첫 화면을 지나면 종이색 / 모바일 메뉴 ── */
+const top=$('.top'), hero=$('.hero'), dock=$('#dock');
+new IntersectionObserver(es=>{
+  const past=!es[0].isIntersecting;
+  top.classList.toggle('solid',past); dock&&dock.classList.toggle('on',past);
+},{rootMargin:'-76px 0px 0px 0px'}).observe(hero);
+const menu=$('.menu');
+menu.onclick=()=>{
+  const open=document.body.classList.toggle('menu-open');
+  menu.setAttribute('aria-expanded',open); menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
+};
+$$('.nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open'); menu.setAttribute('aria-expanded',false);}));
+
+// 지금 보고 있는 섹션을 메뉴에 표시
+const navLinks=$$('.nav a');
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting) navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+['story','places','experience','voices','visit'].forEach(id=>{const el=document.getElementById(id); if(el) secObs.observe(el);});
+
+/* ── 이야기: 스크롤에 따라 문장이 한 단어씩 밝아짐 ── */
+const man=$('#manifesto');
+if(man&&!reduce){
+  man.innerHTML=man.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+  const words=$$('#manifesto .w');
+  const light=()=>{
+    const r=man.getBoundingClientRect(), vh=innerHeight;
+    const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
+    const n=Math.round(p*words.length);
+    words.forEach((w,i)=>w.classList.toggle('lit',i<n));
+  };
+  addEventListener('scroll',light,{passive:true}); light();
+}
+
+/* ── 공간 탐색: 층을 고르면 사진과 설명이 바뀜 ── */
+const FLOORS=[
+  {no:'9F',name:'서점 · 루프탑',photo:'floor-9f.jpg',desc:'책으로 둘러싸인 서점과 한강 바람이 드는 루프탑. 토요일 아침에는 독서모임이 열립니다.',do:'책 고르기 · 루프탑에서 강 바라보기 · 토요아침 독서모임',cap:'최대 50명 · 평일 서점 150,000원~'},
+  {no:'8F',name:'북카페 · 라운지 · 영감의 방',photo:'floor-8f.jpg',desc:'창가에서 커피를 마시며 책을 읽는 층. 세미나부터 소규모 회의까지 쓰임이 넓습니다.',do:'커피와 책 · 창가 자리 · 소규모 회의',cap:'8–50명 · 평일 영감의 방 18,000원~'},
+  {no:'7F',name:'플라자',photo:'floor-7f.jpg',desc:'가장 넓은 층. 강연과 북토크, 네트워킹 행사를 위한 공간입니다.',do:'강연 · 북토크 · 네트워킹',cap:'70–80명 · 평일 180,000원~'},
+  {no:'6F',name:'가든 · 가든방',photo:'floor-6f.jpg',desc:'초록이 있는 가든과 아늑한 소모임 방. 도심 속에서 잠시 숨을 고르는 자리입니다.',do:'가든 산책 · 소모임',cap:'6–70명 · 평일 가든방 12,000원~'},
+  {no:'3F',name:'영어도서관',photo:'floor-3f.jpg',desc:'원서가 꽂힌 조용한 도서관형 공간. 집중이 필요한 모임에 어울립니다.',do:'원서 읽기 · 스터디 · 조용한 모임',cap:'30–50명 · 평일 110,000원~'}
+];
+const tabs=$$('.building [role=tab]'), photo=$('#floorPhoto');
+function showFloor(i){
+  const f=FLOORS[i];
+  tabs.forEach(t=>{const on=+t.dataset.floor===i; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;});
+  photo.classList.add('fade');
+  setTimeout(()=>{
+    photo.dataset.photo=f.photo; photo.querySelector('.ph-label').textContent=f.photo; fillPhoto(photo,f.photo);
+    $('#floorNo').textContent=f.no; $('#floorName').textContent=f.name; $('#floorDesc').textContent=f.desc;
+    $('#floorDo').textContent=f.do; $('#floorCap').textContent=f.cap;
+    photo.classList.remove('fade');
+  },reduce?0:220);
+}
+tabs.forEach((t,k)=>{
+  t.addEventListener('click',()=>showFloor(+t.dataset.floor));
+  t.addEventListener('keydown',e=>{ // 위아래·좌우 화살표로 층 이동
+    const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key]; if(!d) return;
+    e.preventDefault(); const n=tabs[(k+d+tabs.length)%tabs.length]; n.focus(); n.click();
+  });
+});
+FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러오기
+
+/* ── 다음 독서모임: 매월 1~4번째 토요일 08:00 (5번째 토요일은 건너뜀) ── */
+(function(){
+  const el=$('#nextMeet'); if(!el) return;
+  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate()), d=new Date(today);
+  let add=(6-d.getDay()+7)%7;
+  if(add===0&&now.getHours()*60+now.getMinutes()>=9*60+30) add=7;
+  d.setDate(d.getDate()+add);
+  let wk=Math.ceil(d.getDate()/7);
+  while(wk>4){d.setDate(d.getDate()+7); wk=Math.ceil(d.getDate()/7);}
+  const T=['마음공부·철학','문학','재테크','인문과학·역사'];
+  const days=Math.round((d-today)/864e5);
+  const when=days===0?'오늘':days===1?'내일':`${days}일 뒤`;
+  el.textContent=`${d.getMonth()+1}월 ${d.getDate()}일(토) · ${T[wk-1]} · ${when}`;
+})();
+
+/* ── 블로그·인스타 후기 아이콘 벽 ── */
+(function(){
+  const wall=$('#wall'); if(!wall) return;
+  // 네이버 블로그(초록 바탕 b)·인스타그램(그라데이션 카메라) 아이콘
+  const ICON={
+    blog:'<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="15" fill="#fff">b</text></svg>',
+    insta:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9"><rect x="4.5" y="4.5" width="15" height="15" rx="4.4"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.4" cy="7.6" r=".9" fill="#fff" stroke="none"/></svg>'
+  };
+  window.CG_ICON=ICON;
+  $$('[data-ico]').forEach(el=>{el.innerHTML=ICON[el.dataset.ico]||'';});
+  const NAME={blog:'블로그',insta:'인스타그램'};
+  const typeOf=u=>/instagram\.com/i.test(u)?'insta':'blog';
+
+  // voices.js 읽기: 한 줄에 "주소 | 제목 | 작성자 | 날짜"
+  let items=String(window.CHAEGRO_VOICES||'').split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'))
+    .map(l=>{const [url,title='',author='',date='',cat='']=l.split('|').map(s=>s.trim()); return {url,title,author,date,cat,type:typeOf(url)};})
+    .filter(v=>/^https?:\/\//.test(v.url));
+  // 블로그와 인스타를 비율대로 고르게 섞기(각자 적힌 순서는 유지)
+  (function(){
+    const b=items.filter(v=>v.type==='blog'), g=items.filter(v=>v.type==='insta');
+    if(!b.length||!g.length) return;
+    const mixed=[]; let i=0,j=0;
+    while(i<b.length||j<g.length){
+      if(j>=g.length||(i<b.length&&i/b.length<=j/g.length)) mixed.push(b[i++]); else mixed.push(g[j++]);
+    }
+    items=mixed;
+  })();
+  const sample=!items.length;
+  if(sample){ // 화면 확인용 예시: 공식 블로그·인스타로 연결
+    items=Array.from({length:120},(_,i)=>{
+      const insta=(i*7+3)%5<2;
+      return {sample:true,type:insta?'insta':'blog',title:`예시 후기 ${i+1}`,author:insta?'@check_grow':'채그로 블로그',
+        url:insta?'https://www.instagram.com/check_grow/':'https://blog.naver.com/checkngrow'};
+    });
+    $('#wallSample').hidden=false;
+  }
+
+  const SEEN_KEY='chaegro.v2.seen';
+  let seen={}; try{seen=JSON.parse(localStorage.getItem(SEEN_KEY))||{};}catch(e){}
+  const label=v=>`${NAME[v.type]} 후기${v.title?': '+v.title:''}${v.author?' · '+v.author:''} (새 창)`;
+
+  wall.innerHTML=items.map((v,i)=>`<li class="${v.type}" data-i="${i}" style="transition-delay:${Math.min(i*8,900)}ms">
+    <a href="${v.url.replace(/"/g,'&quot;')}" target="_blank" rel="noopener" data-i="${i}" class="${!v.sample&&seen[v.url]?'seen':''}"
+       aria-label="${label(v).replace(/"/g,'&quot;')}">${ICON[v.type]}</a></li>`).join('');
+  const match=(v,t)=>t==='all'||(t==='club'?v.cat==='독서모임':v.type===t);
+  const count=t=>items.filter(v=>match(v,t)).length;
+  $('#wallCount').textContent=count('all');
+
+  // 처음에는 120개까지만, "모두 보기"로 펼치기
+  const LIMIT=120; let curType='all', expanded=false;
+  const moreBtn=document.createElement('button'); moreBtn.type='button'; moreBtn.className='link wall-more';
+  wall.after(moreBtn);
+  function applyView(){
+    let n=0;
+    [...wall.children].forEach(li=>{
+      const ok=match(items[li.dataset.i],curType);
+      li.classList.toggle('hide',!ok||(!expanded&&n>=LIMIT)); if(ok) n++;
+    });
+    moreBtn.hidden=expanded||n<=LIMIT; moreBtn.textContent=`모두 보기 (${n}개)`;
+  }
+  moreBtn.onclick=()=>{expanded=true; applyView();};
+  applyView();
+
+  // 등장 효과
+  if(reduce) wall.classList.add('in');
+  else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){wall.classList.add('in'); o.disconnect();}},{threshold:.1}).observe(wall);
+
+  // 필터
+  $$('.wall-filter button').forEach(b=>b.addEventListener('click',()=>{
+    const t=b.dataset.type;
+    $$('.wall-filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    curType=t; applyView();
+    $('#wallCount').textContent=count(t);
+  }));
+
+  // 말풍선: 마우스를 올리거나 키보드로 고르면 제목·작성자 표시
+  const tip=$('#wallTip'), box=$('.wall-wrap');
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function showTip(a){
+    const v=items[a.dataset.i], r=a.getBoundingClientRect(), b=box.getBoundingClientRect();
+    tip.innerHTML=`<em>${NAME[v.type].toUpperCase()}${v.cat?' · '+v.cat:''}${v.sample?' · 예시':''}</em><br>${esc(v.title||'방문 후기')}<small>${esc([v.author,v.date].filter(Boolean).join(' · ')||'눌러서 새 창으로 보기')}</small>`;
+    tip.classList.add('on');
+    const w=tip.offsetWidth;
+    let x=r.left-b.left+r.width/2-w/2; x=Math.max(0,Math.min(x,b.width-w));
+    tip.style.left=x+'px'; tip.style.top=(r.top-b.top-tip.offsetHeight-10)+'px';
+  }
+  const hideTip=()=>tip.classList.remove('on');
+  wall.addEventListener('mouseover',e=>{const a=e.target.closest('a'); if(a) showTip(a);});
+  wall.addEventListener('mouseleave',hideTip);
+  wall.addEventListener('focusin',e=>{const a=e.target.closest('a'); if(a) showTip(a);});
+  wall.addEventListener('focusout',hideTip);
+
+  // 클릭: 컴퓨터에서는 오른쪽에 작은 팝업 창(같은 창을 계속 재사용), 휴대폰에서는 새 탭
+  wall.addEventListener('click',e=>{
+    const a=e.target.closest('a'); if(!a) return;
+    const v=items[a.dataset.i];
+    if(!v.sample){seen[v.url]=1; try{localStorage.setItem(SEEN_KEY,JSON.stringify(seen));}catch(_){} a.classList.add('seen');}
+    if(matchMedia('(max-width:900px), (pointer:coarse)').matches||e.metaKey||e.ctrlKey||e.shiftKey) return; // 기본 동작 = 새 탭
+    const W=Math.min(540,screen.availWidth-40), H=Math.min(900,screen.availHeight-80);
+    const L=(window.screenX||0)+Math.max(0,(window.outerWidth||W)-W-32), T=(window.screenY||0)+64;
+    const pop=window.open('','chaegroVoice',`popup=yes,width=${W},height=${H},left=${L},top=${T}`);
+    if(!pop) return; // 팝업이 막혀 있으면 기본 동작(새 탭)으로
+    e.preventDefault();
+    try{pop.opener=null;}catch(_){}
+    pop.location.href=v.url; pop.focus();
+  });
+})();
+
+/* ── 스크롤 등장 ── */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+})();

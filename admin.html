@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>이달의 책 올리기 · 채그로 관리자</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--paper-2)}
+.ad{max-width:1180px;margin:0 auto;padding:40px var(--gut) 100px}
+.ad-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.ad-top h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,36px);letter-spacing:-.04em}
+.ad-top a{font-size:14px;font-weight:600;border-bottom:1px solid currentColor}
+.notice{background:#fff8e6;border:1px solid #ecd9a6;padding:12px 16px;font-size:13px;color:#6b5420;margin-bottom:28px}
+.ad-grid{display:grid;grid-template-columns:7fr 4fr;gap:28px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);padding:clamp(20px,2.4vw,32px)}
+.card h2{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:18px}
+.card h2 i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:12px}
+.card label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}
+.card label small{font-weight:400;color:var(--muted)}
+.card input,.card select,.card textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);background:#fff}
+.card input:focus,.card select:focus,.card textarea:focus{outline:none;border-color:var(--ink)}
+.rows{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.r{display:grid;grid-template-columns:132px 128px 1.5fr 1fr 1fr 30px;gap:6px;align-items:center}
+.r input,.r select{margin:0;padding:8px}
+.r-del{font-size:20px;color:var(--muted)}
+.r-head{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.textbtn{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--ink-2)}
+details{border:1px solid var(--line);padding:10px 14px;margin:10px 0 18px;font-size:13px}
+summary{cursor:pointer;font-weight:600}
+.card .drop{position:relative;display:grid;place-items:center;aspect-ratio:3/4;border:1.5px dashed var(--line);background:var(--paper);text-align:center;font-size:13px;color:var(--muted);cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--ink);background:#fff}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.save-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.save-bar .msg{font-size:13px;color:#1f6b4f}
+.btn.danger{background:transparent;color:#b3261e;border-color:#e3b6b2}
+.saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.saved button{display:block;width:100%;text-align:left}
+.saved .th{aspect-ratio:3/4;background:var(--paper);display:grid;place-items:center;font-size:12px;color:var(--muted);overflow:hidden;margin-bottom:8px;border:1px solid var(--line)}
+.saved .th img{width:100%;height:100%;object-fit:cover}
+.saved b{display:block;font-size:14px}
+.saved span{font-size:12px;color:var(--muted)}
+.saved button[aria-current="true"] .th{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:900px){.ad-grid{grid-template-columns:1fr}.r{grid-template-columns:1fr 1fr 30px}.r .t,.r .a,.r .l{grid-column:1/3}.r-head{display:none}}
+</style>
+</head>
+<body>
+<div class="ad">
+  <div class="ad-top">
+    <h1>이달의 책 올리기</h1>
+    <a href="index.html#bookclub">홈페이지에서 확인 →</a>
+  </div>
+  <p class="notice">시안 단계라 지금은 <b>이 브라우저에만</b> 저장됩니다. 실제 운영 때는 아임웹 게시판이나 서버에 연결하고, 관리자만 들어올 수 있게 로그인을 붙입니다.</p>
+
+  <form id="f" class="ad-grid" novalidate>
+    <div class="card">
+      <h2><i>1</i>월과 책</h2>
+      <div class="row2">
+        <label>월<input type="month" id="month" required></label>
+        <label>제목 <small>예: 12월의 책</small><input id="title" maxlength="40"></label>
+      </div>
+      <label>소개 문구 <small>선택 · 이달의 책을 고른 이유</small><textarea id="note" rows="2" maxlength="200"></textarea></label>
+
+      <details>
+        <summary>여러 권 한 번에 붙여넣기</summary>
+        <p style="color:var(--muted);margin:8px 0">한 줄에 한 권씩 <b>제목 / 저자</b>. 토요일 순서대로 채워집니다.</p>
+        <textarea id="bulk" rows="4" placeholder="데미안 / 헤르만 헤세&#10;돈의 속성 / 김승호"></textarea>
+        <button type="button" class="btn ghost" id="bulkGo" style="margin-top:8px;height:40px">채우기</button>
+      </details>
+
+      <div class="r r-head" aria-hidden="true"><span>날짜</span><span>테마</span><span>책 제목</span><span>저자</span><span>링크(선택)</span><span></span></div>
+      <div class="rows" id="rows"></div>
+      <button type="button" class="textbtn" id="addRow">＋ 책 추가</button>
+
+      <div class="save-bar">
+        <button type="submit" class="btn">저장하기</button>
+        <button type="button" class="btn ghost" id="newBtn">새 달 만들기</button>
+        <button type="button" class="btn danger" id="delBtn" hidden>이 달 삭제</button>
+        <span class="msg" id="msg" role="status"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i>2</i>포스터</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" aria-label="포스터 이미지 고르기">
+        <span id="dropTxt"><b>포스터를 끌어다 놓거나 눌러서 고르기</b>JPG · PNG · WEBP, 큰 사진은 자동으로 줄입니다</span>
+        <img id="prev" alt="" hidden>
+      </label>
+      <button type="button" class="textbtn" id="rmPoster" hidden style="margin-top:10px">포스터 빼기</button>
+    </div>
+  </form>
+
+  <div class="card" style="margin-top:28px">
+    <h2><i>3</i>올린 달 <small style="font-weight:400;color:var(--muted)">눌러서 고치기</small></h2>
+    <div class="saved" id="saved"></div>
+  </div>
+</div>
+
+<script src="js/reviews-store.js"></script>
+<script src="js/booklist-store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
