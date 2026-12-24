@@ -12,6 +12,9 @@
    ▸ 목록이 비어 있으면 화면 확인용 "예시" 아이콘이 보입니다.
    ───────────────────────────────────────────────────────────── */
 window.CHAEGRO_VOICES = `
+# 2026-12-25 수집: 블로그 2개, 인스타 0개
+https://blog.naver.com/fmcity/224529965899 | 2026.12.24. 브로콜리너마저 연말 콘서트 | Paiseuseu | 2026-12-25 | 방문 | MjAyNjEyMjVfNiAg/MDAxNzk4MTI5MDg0MjQ0.30UbVDex2-ww8T3TuG6jzkKztIoSGc93Ef7I2NA6_60g.iNbRgXWdkOjSLt8a_qHqSnwc-Utq1tO-lHbmRRV0_Ikg.JPEG/900_20261224_191302.jpg
+https://blog.naver.com/wi6ia_rnt2tn77os/224529895039 | 한강변을 걷다 마주친 마포디저트카페 카페 키노겐, 도보 2분 거리에서 커피와 갓 구운 디저.... | wi6ia_rnt2tn77os | 2026-12-24 | 방문 | MjAyNjEyMjRfMTgw/MDAxNzk4MTIyNjk3NzM1.wHVy36mPIhUA-YhTQemPu97QSmGZQdoSoFXsrp8I7uAg.FIqOUkiP9QETdaNX1r_ZxqHFmv5lczRlhxA9Nh0CWYAg.JPEG/IMG_0404.jpg
 
 # 네이버 블로그 검색으로 모은 방문 후기 (2026-12-24 수집, 최신순). 빼고 싶은 글은 그 줄을 지우세요.
 https://blog.naver.com/dlgkstjfqls2/224388161456 | 마포역 카페 채그로 | 설아의 | 2026-12-24 | 방문 | MjAyNjA4MjRfMTk2/MDAxNzg3NTMwOTM2MjM1.roX7OdTXzUEAtGr8FzmuQ4rfZOvyUKpCcl2bXmE_31og.OlwUSAVMiRH_aOFOkcPUDn2d8K9PVqmV2GemyWWxR2gg.PNG/900_file_00000000fa3082098a67ebab13aa51cd.png
