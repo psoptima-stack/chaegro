@@ -62,8 +62,9 @@ async function mentions(blogId, logNo, title) {
     const res = await fetch(`https://m.blog.naver.com/${blogId}/${logNo}`, { headers: { 'User-Agent': UA } });
     const html = await res.text();
     const n = (html.match(/채그로|check\s?&?\s?grow|checkngrow/gi) || []).length;
-    return /채그로/.test(title) ? n >= 1 : n >= 3;
-  } catch { return true; } // 확인 실패 시 넣고, 필요하면 사람이 지움
+    const og = (html.match(/<meta property="og:image" content="https:\/\/blogthumb\.pstatic\.net\/([^"?]+)/) || [])[1] || '';
+    return { ok: /채그로/.test(title) ? n >= 1 : n >= 3, img: og }; // img: 대표 이미지(아이콘용)
+  } catch { return { ok: true, img: '' }; } // 확인 실패 시 넣고, 필요하면 사람이 지움
 }
 
 async function main() {
@@ -85,9 +86,10 @@ async function main() {
         if (known.has(url) || SKIP_BLOGS.includes(String(id).toLowerCase())) continue;
         known.add(url); fresh++;
         const title = clean(it.title), desc = clean(it.desc);
-        if (!(await mentions(id, it.logNo, title + desc))) { console.log('  - 거름(언급 적음): ' + title); continue; }
+        const chk = await mentions(id, it.logNo, title + desc);
+        if (!chk.ok) { console.log('  - 거름(언급 적음): ' + title); continue; }
         const cat = CLUB.test(title + ' ' + desc) ? '독서모임' : '방문';
-        blog.push({ date: it.date, line: `${url} | ${title.slice(0, 80)} | ${clean(it.author).slice(0, 30)} | ${it.date} | ${cat}` });
+        blog.push({ date: it.date, line: `${url} | ${title.slice(0, 80)} | ${clean(it.author).slice(0, 30)} | ${it.date} | ${cat} | ${chk.img}` });
         await sleep(300);
       }
       if (!fresh) break;          // 이 쪽이 전부 이미 있는 글이면 더 볼 필요 없음

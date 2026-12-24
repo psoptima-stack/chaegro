@@ -125,7 +125,7 @@ FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러
 
   // voices.js 읽기: 한 줄에 "주소 | 제목 | 작성자 | 날짜"
   let items=String(window.CHAEGRO_VOICES||'').split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'))
-    .map(l=>{const [url,title='',author='',date='',cat='']=l.split('|').map(s=>s.trim()); return {url,title,author,date,cat,type:typeOf(url)};})
+    .map(l=>{const [url,title='',author='',date='',cat='',img='']=l.split('|').map(s=>s.trim()); return {url,title,author,date,cat,img,type:typeOf(url)};})
     .filter(v=>/^https?:\/\//.test(v.url));
   // 블로그와 인스타를 비율대로 고르게 섞기(각자 적힌 순서는 유지)
   (function(){
@@ -151,9 +151,14 @@ FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러
   let seen={}; try{seen=JSON.parse(localStorage.getItem(SEEN_KEY))||{};}catch(e){}
   const label=v=>`${NAME[v.type]} 후기${v.title?': '+v.title:''}${v.author?' · '+v.author:''} (새 창)`;
 
+  // 블로그 글은 대표 이미지를 아이콘으로(네이버 이미지는 주소를 보내지 않아야 보임), 실패하면 기본 아이콘
+  const THUMB='https://blogthumb.pstatic.net/';
+  const thumb=v=>v.type==='blog'&&v.img&&/^[\w%./\-]+$/.test(v.img)
+    ?`<img src="${THUMB}${v.img}?type=s2" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('pic');this.remove()"><span class="badge">${ICON[v.type]}</span>`
+    :ICON[v.type];
   wall.innerHTML=items.map((v,i)=>`<li class="${v.type}" data-i="${i}" style="transition-delay:${Math.min(i*8,900)}ms">
-    <a href="${v.url.replace(/"/g,'&quot;')}" target="_blank" rel="noopener" data-i="${i}" class="${!v.sample&&seen[v.url]?'seen':''}"
-       aria-label="${label(v).replace(/"/g,'&quot;')}">${ICON[v.type]}</a></li>`).join('');
+    <a href="${v.url.replace(/"/g,'&quot;')}" target="_blank" rel="noopener" data-i="${i}" class="${!v.sample&&seen[v.url]?'seen':''}${v.type==='blog'&&v.img?' pic':''}"
+       aria-label="${label(v).replace(/"/g,'&quot;')}">${thumb(v)}</a></li>`).join('');
   const match=(v,t)=>t==='all'||(t==='club'?v.cat==='독서모임':v.type===t);
   const count=t=>items.filter(v=>match(v,t)).length;
   $('#wallCount').textContent=count('all');
