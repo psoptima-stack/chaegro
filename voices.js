@@ -12,6 +12,11 @@
    ▸ 목록이 비어 있으면 화면 확인용 "예시" 아이콘이 보입니다.
    ───────────────────────────────────────────────────────────── */
 window.CHAEGRO_VOICES = `
+# 2026-12-26 수집: 블로그 4개, 인스타 0개
+https://blog.naver.com/br22ze_day/224528483952 | 서울·경기 대형 북카페·복합문화공간 데이트 5곳 / 별마당 도서관(코엑스·수원)·파주 지혜.... | 산들 | 2026-12-26 | 방문 | MjAyNjEyMjNfNzIg/MDAxNzk4MDA5NTA5MzA0.CSiotXDD_94xaHxsObfzTUvgVbYOrnBUDpnCwQKlz4Ug.NqcT1fPflAL45s917qUL7vpLoB2zgcIUM64gDV7I87Mg.JPEG/IMG%A3%DF7672.JPG
+https://blog.naver.com/keainica/224530897159 | [채그로] 한강뷰 카페 채그로 북카페 마포 분위기 야경 카페 | 스윗쩡 | 2026-12-25 | 방문 | MjAyNjEyMjVfMTgw/MDAxNzk4MjA3ODMxNzM0.WSkqNTDRhLG05sjyjtdZrlN6akWi3mjranRQEDbau88g.Xra9MmedBn6_RpInUHoglNH0GKtKOOApWznD3SDxi9Eg.JPEG/KakaoTalk_20261225_215857346_10.jpg
+https://blog.naver.com/4188729/224530639534 | 한강뷰가 다 했네, 마포 북카페 채그로 | 헤이주주 | 2026-12-25 | 방문 | MjAyNjEyMjVfMjYy/MDAxNzk4MTkwMDIzNjkz.JaFKpRBLGhhQhVc6vTXxdTqoak1Prvxql-u1EFrh4U4g.zqX5pO86OQSZzfodHYgVhRMt4hcef7Vgw9-4gtXLomYg.JPEG/900_23849.jpeg
+https://blog.naver.com/ythysm7/224530379038 | 혼자 가기 좋은 서울 북카페 BEST 8 — 한강뷰·서재·초소책방까지 조용한 독서 자리 | Rinseo | 2026-12-25 | 방문 | MjAyNjEyMjVfMjI0/MDAxNzk4MTcyNzcwMzAy.7eNWq6RlRn0hqepMO-bIjcTRPWqRg1IZiwgOepKdbHIg.w8k01nUtdBo2u4OPxjNBZVFkXVIwzIK2byyGFQO2cnYg.JPEG/IMG%A3%DF7458.JPG
 # 2026-12-25 수집: 블로그 2개, 인스타 0개
 https://blog.naver.com/fmcity/224529965899 | 2026.12.24. 브로콜리너마저 연말 콘서트 | Paiseuseu | 2026-12-25 | 방문 | MjAyNjEyMjVfNiAg/MDAxNzk4MTI5MDg0MjQ0.30UbVDex2-ww8T3TuG6jzkKztIoSGc93Ef7I2NA6_60g.iNbRgXWdkOjSLt8a_qHqSnwc-Utq1tO-lHbmRRV0_Ikg.JPEG/900_20261224_191302.jpg
 https://blog.naver.com/wi6ia_rnt2tn77os/224529895039 | 한강변을 걷다 마주친 마포디저트카페 카페 키노겐, 도보 2분 거리에서 커피와 갓 구운 디저.... | wi6ia_rnt2tn77os | 2026-12-24 | 방문 | MjAyNjEyMjRfMTgw/MDAxNzk4MTIyNjk3NzM1.wHVy36mPIhUA-YhTQemPu97QSmGZQdoSoFXsrp8I7uAg.FIqOUkiP9QETdaNX1r_ZxqHFmv5lczRlhxA9Nh0CWYAg.JPEG/IMG_0404.jpg
