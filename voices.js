@@ -12,6 +12,10 @@
    ▸ 목록이 비어 있으면 화면 확인용 "예시" 아이콘이 보입니다.
    ───────────────────────────────────────────────────────────── */
 window.CHAEGRO_VOICES = `
+# 2026-12-27 수집: 블로그 3개, 인스타 0개
+https://blog.naver.com/sigdorocker/224531512704 | 마포역 카페 채그로, 한강뷰 미쳐따 책 읽기 좋은 카페 | 식도라커 | 2026-12-26 | 방문 | MjAyNjEyMjZfMjMw/MDAxNzk4MjY1OTA3NzU4.QE7ZCVVme9eVgLjfgIlnmrgU8LziqxhVW_uH4Uv3Np8g.eZYiDd_-wC-sYUuVdMJo7vzjEK5lNK1m2SlNQmPjU4wg.JPEG/chaegro_09.jpg
+https://blog.naver.com/mirae428/224531205043 | 서울 버킷리스트 쓰기 좋은 카페 5곳, 설레는 2027년 새해 계획 세우기 | 퓨쳐플래너 쀼쳐마미 | 2026-12-26 | 방문 | MjAyNjEyMjZfMjAw/MDAxNzk4MjQzODQzNTQz.3RK0SgufxeOp9OpNq0WxADr0ZMr2duj354D7MkfvjiIg.tz7eexcqT2usEb_w8vTxE9j5CKf9RMyuokB-mMsaOZMg.PNG/vllo%A3%DFsnapshot.png
+https://blog.naver.com/jean0418/224531190743 | 마포역 뷰 맛집 북카페 채그로/ 흐린날의 한강뷰 북카페는 이런 느낌ㅋ/ 맛있는 케이크 아늑.... | timeandseason | 2026-12-26 | 방문 | MjAyNjEyMjNfODAg/MDAxNzk4MDE4NzE1NTEx.9dgoWqSJZQmcIu-CpfdJyC6CfyYkJKZMYxMr3yjbXskg.8a2nZkMXzy4UiH-pJ2mOkCuyOr-KmgZ0RKpgaB78twog.JPEG/900_20261223_130555.jpg
 # 2026-12-26 인스타 수동 수집: 추가로 찾은 게시물 104개 (올린 날짜는 알 수 없음)
 https://www.instagram.com/p/Ch68WMavbVn/ |  |  |  | 방문 | img/voices/ig-Ch68WMavbVn.jpg
 https://www.instagram.com/p/CaZi6envt9g/ |  |  |  | 방문 | img/voices/ig-CaZi6envt9g.jpg
