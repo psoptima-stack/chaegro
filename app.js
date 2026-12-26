@@ -44,6 +44,15 @@ menu.onclick=()=>{
   menu.setAttribute('aria-expanded',open); menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
 };
 $$('.nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open'); menu.setAttribute('aria-expanded',false);}));
+// 하단 버튼: 위쪽 메뉴에 가리지 않도록 메뉴 높이만큼 띄워서 이동
+$$('#dock a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.getElementById(a.getAttribute('href').slice(1)); if(!t) return;
+  e.preventDefault();
+  const go=b=>scrollTo({top:t.getBoundingClientRect().top+scrollY-top.offsetHeight-12,behavior:b});
+  go(reduce?'auto':'smooth');
+  setTimeout(()=>go('auto'),900);   // 이동 중에 사진이 늘어나 위치가 바뀌면 한 번 더 맞춤
+  history.replaceState(null,'',a.getAttribute('href'));
+}));
 
 // 지금 보고 있는 섹션을 메뉴에 표시
 const navLinks=$$('.nav a');
