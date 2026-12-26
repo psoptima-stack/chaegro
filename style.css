@@ -158,6 +158,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .club .sec-title{font-weight:300}
 .club-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,5vw,80px);margin-top:clamp(48px,6vw,80px);align-items:start}
 .month-card{background:var(--paper);color:var(--ink);padding:clamp(20px,2.6vw,36px)}
+.apply-top{display:flex;justify-content:center;width:100%;margin-bottom:20px}
+#clubApply{scroll-margin-top:90px}
 .month-nav{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--ink);margin-bottom:24px}
 .month-nav p{flex:1;text-align:center;line-height:1.35}
 .month-nav b{display:block;font-family:var(--serif);font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.04em}

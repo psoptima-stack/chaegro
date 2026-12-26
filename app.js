@@ -50,7 +50,7 @@ $$('#dock a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
   const go=b=>scrollTo({top:t.getBoundingClientRect().top+scrollY-top.offsetHeight-12,behavior:b});
   go(reduce?'auto':'smooth');
-  setTimeout(()=>go('auto'),900);   // 이동 중에 사진이 늘어나 위치가 바뀌면 한 번 더 맞춤
+  setTimeout(()=>go('auto'),700); setTimeout(()=>go('auto'),1400);   // 이동 중에 사진이 늘어나 위치가 바뀌면 한 번 더 맞춤
   history.replaceState(null,'',a.getAttribute('href'));
 }));
 

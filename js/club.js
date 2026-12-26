@@ -9,7 +9,7 @@ const today=ymd(new Date()), thisMonth=today.slice(0,7);
 
 /* ── 이달의 책 ── */
 let months=[], mi=0, posterURL='';
-function nextMeetingDate(books){ return (books||[]).map(b=>b.date).filter(d=>d&&d>=today).sort()[0]||''; }
+function nextMeetingDate(books){ return (books||[]).filter(b=>!b.off).map(b=>b.date).filter(d=>d&&d>=today).sort()[0]||''; }
 function renderMonth(){
   const m=months[mi];
   $('mPrev').disabled=mi>=months.length-1; $('mNext').disabled=mi<=0;
@@ -24,7 +24,9 @@ function renderMonth(){
   $('mLabel').textContent=`${y}년 ${+mo}월의 책`;
   $('mTitle').textContent=(m.title||'')+(m.sample?' · 예시':'');
   $('mNote').textContent=m.note||'';
-  if(m.poster){
+  if(m.posterSrc){
+    poster.innerHTML=`<img src="${esc(m.posterSrc)}" alt="${esc(y+'년 '+(+mo)+'월 독서모임 포스터')}">`;
+  } else if(m.poster){
     posterURL=URL.createObjectURL(m.poster);
     poster.innerHTML=`<img src="${posterURL}" alt="${esc(y+'년 '+(+mo)+'월 독서모임 포스터')}">`;
   } else poster.innerHTML='<span>포스터 준비 중</span>';
@@ -35,11 +37,24 @@ function renderMonth(){
       <div><b>${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">${esc(b.title)}</a>`:esc(b.title)}</b><span>${esc(b.author||'')}</span></div></li>`;
   }).join(''):'<li class="m-empty">책 목록을 준비하고 있어요.</li>';
 }
+// 관리자가 올린 달이 없으면(예시만 있으면) 지난 책 포스터 목록(js/archive-data.js)의 최신 포스터를 보여 줌
+function fromArchive(){
+  const A=window.CHAEGRO_ARCHIVE||[], BK=window.CHAEGRO_ARCHIVE_BOOKS||{};
+  return A.map(d=>{
+    const books=(BK[d.id]||[]).map(b=>({date:b.d,title:b.k==='off'?b.t+' (쉬는 주)':b.t,off:b.k==='off',author:b.a||'',theme:b.th||''}));
+    const month=books.length?books[0].date.slice(0,7):`${d.year}-01`;
+    return {month,title:'',posterSrc:`img/archive/${d.imgs[0]}.jpg`,books};
+  });
+}
 B.months().then(all=>{
-  months=all.filter(m=>m.month<=thisMonth); // 미래 달은 미리 올려 둬도 그달이 되면 보임
+  const real=all.filter(m=>!m.sample);
+  if(real.length){
+    months=real.filter(m=>m.month<=thisMonth); // 미래 달은 미리 올려 둬도 그달이 되면 보임
+    if(!months.length) months=real;
+  } else months=fromArchive();
   if(!months.length) months=all;
   mi=0; renderMonth();
-}).catch(()=>renderMonth());
+}).catch(()=>{months=fromArchive(); mi=0; renderMonth();});
 $('mPrev').onclick=()=>{if(mi<months.length-1){mi++; renderMonth();}};
 $('mNext').onclick=()=>{if(mi>0){mi--; renderMonth();}};
 
