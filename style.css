@@ -223,6 +223,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ar-grid button:hover img{transform:scale(1.04)}
 .ar-grid .n{position:absolute;right:6px;bottom:6px;font-size:11px;background:rgba(0,0,0,.6);padding:1px 7px;border-radius:99px}
 .ar-grid b{font-size:14px;font-weight:600}
+.ar-empty{grid-column:1/-1;padding:48px 0;text-align:center;color:rgba(255,255,255,.55);font-size:14px;border:1px dashed rgba(255,255,255,.2)}
 .ar-grid small{font-size:11px;color:var(--brass);margin-left:4px}
 .viewer{border:0;padding:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none;margin:0}
 .viewer::backdrop{background:rgba(10,12,11,.92)}
@@ -390,7 +391,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .count{text-align:left}
   .visit-grid{grid-template-columns:1fr}
   .club-grid,.cr-list{grid-template-columns:1fr}
-  .ar-grid{grid-template-columns:repeat(3,1fr)}
+  .ar-grid{grid-template-columns:repeat(2,1fr)}
   .viewer[open]{grid-template-columns:40px 1fr 40px}
   .v-body{flex-direction:column;overflow:auto;justify-content:flex-start;gap:18px}
   .v-books{width:100%;max-height:none}

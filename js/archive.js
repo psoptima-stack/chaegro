@@ -3,8 +3,10 @@
 const $=id=>document.getElementById(id);
 const DATA=window.CHAEGRO_ARCHIVE||[]; if(!$('arGrid')||!DATA.length) return;
 const IMG='img/archive/';
-const years=[...new Set(DATA.map(d=>d.year))].sort((a,b)=>b-a);
-let year=years[0], list=[], cur=0, page=0;
+// 2027년 탭은 미리 만들어 둠(포스터가 올라오기 전에는 안내 문구만)
+const UPCOMING=[2027];
+const years=[...new Set([...DATA.map(d=>d.year),...UPCOMING])].sort((a,b)=>b-a);
+let year=Math.max(...DATA.map(d=>d.year)), list=[], cur=0, page=0;
 
 // 연도 탭
 $('arYears').innerHTML=years.map(y=>`<button role="tab" aria-selected="${y===year}" data-y="${y}">${y}</button>`).join('');
@@ -24,6 +26,7 @@ if($('arBookCount')) $('arBookCount').textContent=ALL.length;
 function render(){
   [...$('arYears').children].forEach(b=>{const on=+b.dataset.y===year; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1;});
   list=DATA.filter(d=>d.year===year);
+  if(!list.length){ $('arGrid').innerHTML=`<li class="ar-empty">${year}년 책 목록과 포스터는 매 분기 시작 전에 올라옵니다.</li>`; return; }
   $('arGrid').innerHTML=list.map((d,i)=>`<li><button type="button" data-i="${i}" aria-label="${d.label} 포스터 크게 보기">
     <div class="th"><img src="${IMG}${d.imgs[0]}-s.jpg" alt="" loading="lazy">${d.imgs.length>1?`<span class="n">${d.imgs.length}장</span>`:''}</div>
     <b>${d.label.replace(/^\d{4}년 /,'')}</b>${d.check?'<small>연도 확인 필요</small>':''}</button></li>`).join('');
