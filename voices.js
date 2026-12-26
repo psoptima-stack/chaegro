@@ -12,6 +12,112 @@
    ▸ 목록이 비어 있으면 화면 확인용 "예시" 아이콘이 보입니다.
    ───────────────────────────────────────────────────────────── */
 window.CHAEGRO_VOICES = `
+# 2026-12-26 인스타 수동 수집: 추가로 찾은 게시물 104개 (올린 날짜는 알 수 없음)
+https://www.instagram.com/p/Ch68WMavbVn/ |  |  |  | 방문 | img/voices/ig-Ch68WMavbVn.jpg
+https://www.instagram.com/p/CaZi6envt9g/ |  |  |  | 방문 | img/voices/ig-CaZi6envt9g.jpg
+https://www.instagram.com/p/DIa1AboSJCN/ |  |  |  | 방문 | img/voices/ig-DIa1AboSJCN.jpg
+https://www.instagram.com/p/C8_3CcRy9f9/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DUjv1A3D9PO/ |  |  |  | 방문 | img/voices/ig-DUjv1A3D9PO.jpg
+https://www.instagram.com/p/DBAbprrzGEK/ |  |  |  | 방문 | img/voices/ig-DBAbprrzGEK.jpg
+https://www.instagram.com/p/DZ9wO-NH1vo/ |  |  |  | 방문 | img/voices/ig-DZ9wO-NH1vo.jpg
+https://www.instagram.com/p/DhAeaWOzdV8/ |  |  |  | 방문 | 
+https://www.instagram.com/p/CbIZ8PEB5T7/ |  |  |  | 방문 | img/voices/ig-CbIZ8PEB5T7.jpg
+https://www.instagram.com/p/DUS77yskxQj/ |  |  |  | 방문 | img/voices/ig-DUS77yskxQj.jpg
+https://www.instagram.com/p/DTa40wDkhKE/ |  |  |  | 방문 | img/voices/ig-DTa40wDkhKE.jpg
+https://www.instagram.com/p/Cm1Gl34PvDm/ |  |  |  | 방문 | img/voices/ig-Cm1Gl34PvDm.jpg
+https://www.instagram.com/p/DB-rRsUvU2d/ |  |  |  | 방문 | img/voices/ig-DB-rRsUvU2d.jpg
+https://www.instagram.com/p/CwzwPVTpg89/ |  |  |  | 방문 | img/voices/ig-CwzwPVTpg89.jpg
+https://www.instagram.com/p/DfjaTVvxiPB/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DhW-uYVMVYw/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DKGi1irTMxz/ |  |  |  | 방문 | img/voices/ig-DKGi1irTMxz.jpg
+https://www.instagram.com/p/DZR2T26iFsH/ |  |  |  | 방문 | img/voices/ig-DZR2T26iFsH.jpg
+https://www.instagram.com/p/CQQQiwrLgnQ/ |  |  |  | 방문 | img/voices/ig-CQQQiwrLgnQ.jpg
+https://www.instagram.com/p/Cuqmv9FJ-AJ/ |  |  |  | 방문 | img/voices/ig-Cuqmv9FJ-AJ.jpg
+https://www.instagram.com/p/DJ6lqtHy20u/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DX8zyWjDjC6/ |  |  |  | 방문 | img/voices/ig-DX8zyWjDjC6.jpg
+https://www.instagram.com/p/De9Z2gFys0X/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DGqKWWJztLu/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DhXyW5ETKcf/ |  |  |  | 방문 | 
+https://www.instagram.com/p/Dghe0v0IJaE/ |  |  |  | 방문 | img/voices/ig-Dghe0v0IJaE.jpg
+https://www.instagram.com/p/C7eDKXOp896/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DUQAk0IkzGW/ |  |  |  | 방문 | img/voices/ig-DUQAk0IkzGW.jpg
+https://www.instagram.com/p/C1kA5hgvYYy/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DMh-AlGzaUm/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DgXCU7fEmbO/ |  |  |  | 방문 | img/voices/ig-DgXCU7fEmbO.jpg
+https://www.instagram.com/p/CxaU5Bdx7X0/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DGvIv1iycYd/ |  |  |  | 방문 | 
+https://www.instagram.com/p/CoWtyI6Odko/ |  |  |  | 방문 | img/voices/ig-CoWtyI6Odko.jpg
+https://www.instagram.com/p/DG29vTOz-RS/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DPTKS6IjN77/ |  |  |  | 방문 | img/voices/ig-DPTKS6IjN77.jpg
+https://www.instagram.com/p/DPTs3pxEXrD/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DbxAcVNtKhv/ |  |  |  | 방문 | 
+https://www.instagram.com/p/C92RQaWP2_X/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DRyfOD0j_FB/ |  |  |  | 방문 | img/voices/ig-DRyfOD0j_FB.jpg
+https://www.instagram.com/p/CnB0EwKMpC6/ |  |  |  | 방문 | img/voices/ig-CnB0EwKMpC6.jpg
+https://www.instagram.com/p/DZUgRujFFRA/ |  |  |  | 방문 | img/voices/ig-DZUgRujFFRA.jpg
+https://www.instagram.com/p/DJdS5V0zCxA/ |  |  |  | 방문 | img/voices/ig-DJdS5V0zCxA.jpg
+https://www.instagram.com/p/DUGHQqvgYG3/ |  |  |  | 방문 | img/voices/ig-DUGHQqvgYG3.jpg
+https://www.instagram.com/p/DESD66yPo2S/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DAW-svasYK-/ |  |  |  | 방문 | 
+https://www.instagram.com/p/Cz8Nst2vt87/ |  |  |  | 방문 | img/voices/ig-Cz8Nst2vt87.jpg
+https://www.instagram.com/p/DCy7cJeSOVU/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DebMuuQRai7/ |  |  |  | 방문 | 
+https://www.instagram.com/p/CxXazBdOeBh/ |  |  |  | 방문 | img/voices/ig-CxXazBdOeBh.jpg
+https://www.instagram.com/p/DgjXZVyPYo2/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DdEFw1nic35/ |  |  |  | 방문 | img/voices/ig-DdEFw1nic35.jpg
+https://www.instagram.com/p/DetSDNBB610/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DGCoKhNyCe-/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DV8ROKljss3/ |  |  |  | 방문 | img/voices/ig-DV8ROKljss3.jpg
+https://www.instagram.com/p/Dfm0kc4kgL6/ |  |  |  | 방문 | img/voices/ig-Dfm0kc4kgL6.jpg
+https://www.instagram.com/p/C_LCEQjPkXn/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DfJYwa0mlfc/ |  |  |  | 방문 | img/voices/ig-DfJYwa0mlfc.jpg
+https://www.instagram.com/p/CwSC-pmPffE/ |  |  |  | 방문 | img/voices/ig-CwSC-pmPffE.jpg
+https://www.instagram.com/p/Dc4yXZLGcPo/ |  |  |  | 방문 | img/voices/ig-Dc4yXZLGcPo.jpg
+https://www.instagram.com/p/DV-RjFbGERg/ |  |  |  | 방문 | img/voices/ig-DV-RjFbGERg.jpg
+https://www.instagram.com/p/C_vGDx8h8eX/ |  |  |  | 방문 | img/voices/ig-C_vGDx8h8eX.jpg
+https://www.instagram.com/p/DdjEnlbyTT1/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DIazsAvyv6A/ |  |  |  | 방문 | img/voices/ig-DIazsAvyv6A.jpg
+https://www.instagram.com/p/DZhsAvDBEDh/ |  |  |  | 방문 | 
+https://www.instagram.com/p/De6WajpGB67/ |  |  |  | 방문 | img/voices/ig-De6WajpGB67.jpg
+https://www.instagram.com/p/CydmePTyT8M/ |  |  |  | 방문 | img/voices/ig-CydmePTyT8M.jpg
+https://www.instagram.com/p/C_jalCtvFdq/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DL7SuXQzoIQ/ |  |  |  | 방문 | img/voices/ig-DL7SuXQzoIQ.jpg
+https://www.instagram.com/p/C1NThyfKuCy/ |  |  |  | 방문 | img/voices/ig-C1NThyfKuCy.jpg
+https://www.instagram.com/p/Db5mu2YtWli/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DWGxUmPFKjh/ |  |  |  | 방문 | img/voices/ig-DWGxUmPFKjh.jpg
+https://www.instagram.com/p/DezCEreE4QB/ |  |  |  | 방문 | img/voices/ig-DezCEreE4QB.jpg
+https://www.instagram.com/p/DJ6OvGrzEaD/ |  |  |  | 방문 | img/voices/ig-DJ6OvGrzEaD.jpg
+https://www.instagram.com/p/C42SmVjy3zR/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DgVaKc1uGJJ/ |  |  |  | 방문 | 
+https://www.instagram.com/p/CNo2_iVFj6A/ |  |  |  | 방문 | img/voices/ig-CNo2_iVFj6A.jpg
+https://www.instagram.com/p/DhFEx43E6Cm/ |  |  |  | 방문 | img/voices/ig-DhFEx43E6Cm.jpg
+https://www.instagram.com/p/ClI3tDSJ1YY/ |  |  |  | 방문 | img/voices/ig-ClI3tDSJ1YY.jpg
+https://www.instagram.com/p/CX7Le2hB0iA/ |  |  |  | 방문 | img/voices/ig-CX7Le2hB0iA.jpg
+https://www.instagram.com/p/DW8TkV8kq95/ |  |  |  | 방문 | img/voices/ig-DW8TkV8kq95.jpg
+https://www.instagram.com/p/DEUUosJSht4/ |  |  |  | 방문 | img/voices/ig-DEUUosJSht4.jpg
+https://www.instagram.com/p/DXGxvdkE5MK/ |  |  |  | 방문 | img/voices/ig-DXGxvdkE5MK.jpg
+https://www.instagram.com/p/DQnmIzokjmf/ |  |  |  | 방문 | img/voices/ig-DQnmIzokjmf.jpg
+https://www.instagram.com/p/Cnd2PiSLiBN/ |  |  |  | 방문 | img/voices/ig-Cnd2PiSLiBN.jpg
+https://www.instagram.com/p/DYRYMv2CZxV/ |  |  |  | 방문 | img/voices/ig-DYRYMv2CZxV.jpg
+https://www.instagram.com/p/DfZDpI8BaC7/ |  |  |  | 방문 | 
+https://www.instagram.com/p/Cnk8VY0B6DQ/ |  |  |  | 방문 | img/voices/ig-Cnk8VY0B6DQ.jpg
+https://www.instagram.com/p/DdfP28WJ78b/ |  |  |  | 방문 | 
+https://www.instagram.com/p/CyntkdmvujQ/ |  |  |  | 방문 | 
+https://www.instagram.com/p/CotuQ-mPkkr/ |  |  |  | 방문 | img/voices/ig-CotuQ-mPkkr.jpg
+https://www.instagram.com/p/CiXmuIVJQ76/ |  |  |  | 방문 | img/voices/ig-CiXmuIVJQ76.jpg
+https://www.instagram.com/p/CrQECnkvt-a/ |  |  |  | 방문 | img/voices/ig-CrQECnkvt-a.jpg
+https://www.instagram.com/p/DQPBCfTEvT0/ |  |  |  | 방문 | img/voices/ig-DQPBCfTEvT0.jpg
+https://www.instagram.com/p/DB-6Kt0TdMY/ | 한강 노을+야경뷰가 미쳤다는 마포 북카페 채그로🌅 |  |  | 방문 | img/voices/ig-DB-6Kt0TdMY.jpg
+https://www.instagram.com/p/DbTFMzwOaM7/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DUSYNS3Elyq/ |  |  |  | 방문 | img/voices/ig-DUSYNS3Elyq.jpg
+https://www.instagram.com/p/DXY04dmiQJr/ |  |  |  | 방문 | img/voices/ig-DXY04dmiQJr.jpg
+https://www.instagram.com/p/DUfxG_Lkok2/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DOOQ7TOk10n/ |  |  |  | 방문 | img/voices/ig-DOOQ7TOk10n.jpg
+https://www.instagram.com/p/Dbxq-aRBBFd/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DEFSQgovwC0/ |  |  |  | 방문 | 
+https://www.instagram.com/p/DKGheupJNa3/ |  |  |  | 방문 | img/voices/ig-DKGheupJNa3.jpg
+https://www.instagram.com/p/Db8DQwERiAL/ |  |  |  | 방문 | 
+
 # 2026-12-26 수집: 블로그 4개, 인스타 0개
 https://blog.naver.com/br22ze_day/224528483952 | 서울·경기 대형 북카페·복합문화공간 데이트 5곳 / 별마당 도서관(코엑스·수원)·파주 지혜.... | 산들 | 2026-12-26 | 방문 | MjAyNjEyMjNfNzIg/MDAxNzk4MDA5NTA5MzA0.CSiotXDD_94xaHxsObfzTUvgVbYOrnBUDpnCwQKlz4Ug.NqcT1fPflAL45s917qUL7vpLoB2zgcIUM64gDV7I87Mg.JPEG/IMG%A3%DF7672.JPG
 https://blog.naver.com/keainica/224530897159 | [채그로] 한강뷰 카페 채그로 북카페 마포 분위기 야경 카페 | 스윗쩡 | 2026-12-25 | 방문 | MjAyNjEyMjVfMTgw/MDAxNzk4MjA3ODMxNzM0.WSkqNTDRhLG05sjyjtdZrlN6akWi3mjranRQEDbau88g.Xra9MmedBn6_RpInUHoglNH0GKtKOOApWznD3SDxi9Eg.JPEG/KakaoTalk_20261225_215857346_10.jpg
@@ -511,170 +617,170 @@ https://blog.naver.com/jowen20/224496739436 | S26울트라로 담은 2026 서울
 # 인스타그램 #채그로 게시물 (2026-12-24 수집)
 https://www.instagram.com/p/C2jrEXzu0aa/ |  |  |  | 방문
 https://www.instagram.com/p/DhUDYnFqONV/ |  |  |  | 방문
-https://www.instagram.com/p/DeqAUd9mear/ | 노을 명소 마포 한강뷰카페💗 |  |  | 방문
+https://www.instagram.com/p/DeqAUd9mear/ | 노을 명소 마포 한강뷰카페💗 |  |  | 방문 | img/voices/ig-DeqAUd9mear.jpg
 https://www.instagram.com/p/DUxnDIjEygz/ |  |  |  | 방문
 https://www.instagram.com/p/DEmisuNzDdp/ |  |  |  | 방문
-https://www.instagram.com/p/DeeAKfeo1VB/ |  | @SeoulGuide 서울가이드 | 2026-10-14 | 방문
-https://www.instagram.com/p/CWaZRGDBPw-/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2021-11-18 | 방문
+https://www.instagram.com/p/DeeAKfeo1VB/ |  | @SeoulGuide 서울가이드 | 2026-10-14 | 방문 | img/voices/ig-DeeAKfeo1VB.jpg
+https://www.instagram.com/p/CWaZRGDBPw-/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2021-11-18 | 방문 | img/voices/ig-CWaZRGDBPw-.jpg
 https://www.instagram.com/p/DStQWKWEp1K/ |  |  |  | 방문
 https://www.instagram.com/p/Dc8ivZ4z19R/ |  |  |  | 방문
-https://www.instagram.com/p/Cm_JAHRumpW/ |  | @카즐 서울카페 서울근교카페 신상카페 대형카페 | 2023-01-04 | 방문
+https://www.instagram.com/p/Cm_JAHRumpW/ |  | @카즐 서울카페 서울근교카페 신상카페 대형카페 | 2023-01-04 | 방문 | img/voices/ig-Cm_JAHRumpW.jpg
 https://www.instagram.com/p/DcKeTI3piwO/ |  |  |  | 방문
-https://www.instagram.com/p/DgIB2htI3tm/ |  | @써머진 | 2026-11-24 | 방문
+https://www.instagram.com/p/DgIB2htI3tm/ |  | @써머진 | 2026-11-24 | 방문 | img/voices/ig-DgIB2htI3tm.jpg
 https://www.instagram.com/p/DbLUoqOOXOr/ |  |  |  | 방문
-https://www.instagram.com/p/DF964lRzqos/ |  | @해질녘 서울 I 해서 | 2025-02-12 | 방문
-https://www.instagram.com/p/DW3B5BmEget/ |  | @호광 | 2026-04-07 | 방문
-https://www.instagram.com/p/DIyjo2rt8wY/ | 노을 명소로 핫한 마포 뷰맛집카페💗 |  |  | 방문
-https://www.instagram.com/p/DMFyDt3zlHw/ |  | @해질녘 서울 I 해서 | 2025-07-14 | 방문
-https://www.instagram.com/p/DKmKfPITyUT/ |  | @전정규 | 2025-06-07 | 방문
+https://www.instagram.com/p/DF964lRzqos/ |  | @해질녘 서울 I 해서 | 2025-02-12 | 방문 | img/voices/ig-DF964lRzqos.jpg
+https://www.instagram.com/p/DW3B5BmEget/ |  | @호광 | 2026-04-07 | 방문 | img/voices/ig-DW3B5BmEget.jpg
+https://www.instagram.com/p/DIyjo2rt8wY/ | 노을 명소로 핫한 마포 뷰맛집카페💗 |  |  | 방문 | img/voices/ig-DIyjo2rt8wY.jpg
+https://www.instagram.com/p/DMFyDt3zlHw/ |  | @해질녘 서울 I 해서 | 2025-07-14 | 방문 | img/voices/ig-DMFyDt3zlHw.jpg
+https://www.instagram.com/p/DKmKfPITyUT/ |  | @전정규 | 2025-06-07 | 방문 | img/voices/ig-DKmKfPITyUT.jpg
 https://www.instagram.com/p/DSkMGZgkiQk/ |  |  |  | 방문
 https://www.instagram.com/p/C7rKADbpOf9/ |  |  |  | 방문
 https://www.instagram.com/p/C8UGVPsybhw/ |  |  |  | 방문
-https://www.instagram.com/p/De1fkBHk2_S/ |  | @준민 (JUN MIN) | 2026-10-23 | 방문
-https://www.instagram.com/p/Df_3vKpklDg/ |  | @호광 | 2026-11-21 | 방문
+https://www.instagram.com/p/De1fkBHk2_S/ |  | @준민 (JUN MIN) | 2026-10-23 | 방문 | img/voices/ig-De1fkBHk2_S.jpg
+https://www.instagram.com/p/Df_3vKpklDg/ |  | @호광 | 2026-11-21 | 방문 | img/voices/ig-Df_3vKpklDg.jpg
 https://www.instagram.com/p/DhUjtCiRR1o/ |  |  |  | 방문
 https://www.instagram.com/p/Da4dCzxS3Ou/ |  |  |  | 방문
-https://www.instagram.com/p/DOxctlaDysw/ |  | @황선영_사랑트래블 | 2025-09-18 | 방문
-https://www.instagram.com/p/Dc1_yFWk_eb/ |  | @커먼누보ㅣCommon Nuovo | 2026-09-03 | 방문
-https://www.instagram.com/p/DeTdoqjEx8u/ |  | @SeoulGuide 서울가이드 | 2026-10-09 | 방문
+https://www.instagram.com/p/DOxctlaDysw/ |  | @황선영_사랑트래블 | 2025-09-18 | 방문 | img/voices/ig-DOxctlaDysw.jpg
+https://www.instagram.com/p/Dc1_yFWk_eb/ |  | @커먼누보ㅣCommon Nuovo | 2026-09-03 | 방문 | img/voices/ig-Dc1_yFWk_eb.jpg
+https://www.instagram.com/p/DeTdoqjEx8u/ |  | @SeoulGuide 서울가이드 | 2026-10-09 | 방문 | img/voices/ig-DeTdoqjEx8u.jpg
 https://www.instagram.com/p/C-HrDiGMfe2/ |  |  |  | 방문
 https://www.instagram.com/p/DHQgwSIyAti/ |  |  |  | 방문
 https://www.instagram.com/p/DMSIoWTROMO/ |  |  |  | 방문
 https://www.instagram.com/p/DgbxVH7iriR/ |  |  |  | 방문
 https://www.instagram.com/p/DByZr6NS9af/ |  |  |  | 방문
 https://www.instagram.com/p/DW_DxjDkw-m/ |  |  |  | 방문
-https://www.instagram.com/p/Dge4qN5E_3A/ |  | @범스푼 | 2026-12-03 | 방문
+https://www.instagram.com/p/Dge4qN5E_3A/ |  | @범스푼 | 2026-12-03 | 방문 | img/voices/ig-Dge4qN5E_3A.jpg
 https://www.instagram.com/p/DMsdm8YTod6/ |  |  |  | 방문
 https://www.instagram.com/p/De1nQbZz99O/ |  |  |  | 방문
 https://www.instagram.com/p/DcYXwFtBUuY/ |  |  |  | 방문
-https://www.instagram.com/p/DRhSibIklkf/ |  | @해질녘 서울 I 해서 | 2025-11-26 | 방문
-https://www.instagram.com/p/DhUts_OD0Xi/ |  | @현작가 | 2026-12-23 | 방문
+https://www.instagram.com/p/DRhSibIklkf/ |  | @해질녘 서울 I 해서 | 2025-11-26 | 방문 | img/voices/ig-DRhSibIklkf.jpg
+https://www.instagram.com/p/DhUts_OD0Xi/ |  | @현작가 | 2026-12-23 | 방문 | img/voices/ig-DhUts_OD0Xi.jpg
 https://www.instagram.com/p/CY3xrSOK1ze/ |  |  |  | 방문
 https://www.instagram.com/p/DTxFVwEDyNM/ |  |  |  | 방문
-https://www.instagram.com/p/DggnaH-kgKp/ |  | @공간 편집장 | 2026-12-03 | 방문
+https://www.instagram.com/p/DggnaH-kgKp/ |  | @공간 편집장 | 2026-12-03 | 방문 | img/voices/ig-DggnaH-kgKp.jpg
 https://www.instagram.com/p/DUyQRcUEvii/ |  |  |  | 방문
 https://www.instagram.com/p/DhPOUJfRl0n/ |  |  |  | 방문
-https://www.instagram.com/p/DBLryaupVlr/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2024-10-16 | 방문
+https://www.instagram.com/p/DBLryaupVlr/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2024-10-16 | 방문 | img/voices/ig-DBLryaupVlr.jpg
 https://www.instagram.com/p/DdiktGAOYRA/ |  |  |  | 방문
 https://www.instagram.com/p/DHGDiagh_w9/ |  |  |  | 방문
 https://www.instagram.com/p/DDoxCdhP8KL/ |  |  |  | 방문
 https://www.instagram.com/p/DSH1XvOEpT6/ |  |  |  | 방문
-https://www.instagram.com/p/De1GY8YkuGD/ | 세상에 북카페가 이런 풍경이라니 ! 여의도의 풍경을 한눈에 내려다보는 엄청난 곳이다. 한국인들에게도 알려졌지 |  |  | 방문
+https://www.instagram.com/p/De1GY8YkuGD/ | 세상에 북카페가 이런 풍경이라니 ! 여의도의 풍경을 한눈에 내려다보는 엄청난 곳이다. 한국인들에게도 알려졌지 |  |  | 방문 | img/voices/ig-De1GY8YkuGD.jpg
 https://www.instagram.com/p/CyA8tnqv0s2/ |  |  |  | 방문
-https://www.instagram.com/p/Dbo8VnoAVyE/ |  | @시나포토 | 2026-08-04 | 방문
-https://www.instagram.com/p/CVFVJbvJDnp/ |  | @🇰🇷 JiYeon 지연 | 2021-10-16 | 방문
-https://www.instagram.com/p/DeqTMC3GhXw/ |  | @DOU.도우 📷 | 2026-10-18 | 방문
-https://www.instagram.com/p/DDMRPLWJaD4/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2024-12-05 | 방문
-https://www.instagram.com/p/DgXQugXkw38/ |  | @권형준(작은풀씨의꿈) | 2026-11-30 | 방문
+https://www.instagram.com/p/Dbo8VnoAVyE/ |  | @시나포토 | 2026-08-04 | 방문 | img/voices/ig-Dbo8VnoAVyE.jpg
+https://www.instagram.com/p/CVFVJbvJDnp/ |  | @🇰🇷 JiYeon 지연 | 2021-10-16 | 방문 | img/voices/ig-CVFVJbvJDnp.jpg
+https://www.instagram.com/p/DeqTMC3GhXw/ |  | @DOU.도우 📷 | 2026-10-18 | 방문 | img/voices/ig-DeqTMC3GhXw.jpg
+https://www.instagram.com/p/DDMRPLWJaD4/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2024-12-05 | 방문 | img/voices/ig-DDMRPLWJaD4.jpg
+https://www.instagram.com/p/DgXQugXkw38/ |  | @권형준(작은풀씨의꿈) | 2026-11-30 | 방문 | img/voices/ig-DgXQugXkw38.jpg
 https://www.instagram.com/p/DU4g69XgS04/ |  |  |  | 방문
 https://www.instagram.com/p/DcD1kqpJigm/ |  |  |  | 방문
 https://www.instagram.com/p/DbTEsjrvbjV/ |  |  |  | 방문
-https://www.instagram.com/p/CT4Si2-v95B/ |  | @채그로 | 2021-09-16 | 방문
+https://www.instagram.com/p/CT4Si2-v95B/ |  | @채그로 | 2021-09-16 | 방문 | img/voices/ig-CT4Si2-v95B.jpg
 https://www.instagram.com/p/DCguuwvvi_d/ |  |  |  | 방문
 https://www.instagram.com/p/DeJU2j4z6q8/ |  |  |  | 방문
-https://www.instagram.com/p/DTNOFcBEVhV/ |  | @yong(龍) | 2026-01-07 | 방문
-https://www.instagram.com/p/DdJqpcLBOmp/ |  | @민 | 2026-09-11 | 방문
-https://www.instagram.com/p/DVyJdLyk1Aw/ |  | @P.S LOG | 2026-03-12 | 방문
+https://www.instagram.com/p/DTNOFcBEVhV/ |  | @yong(龍) | 2026-01-07 | 방문 | img/voices/ig-DTNOFcBEVhV.jpg
+https://www.instagram.com/p/DdJqpcLBOmp/ |  | @민 | 2026-09-11 | 방문 | img/voices/ig-DdJqpcLBOmp.jpg
+https://www.instagram.com/p/DVyJdLyk1Aw/ |  | @P.S LOG | 2026-03-12 | 방문 | img/voices/ig-DVyJdLyk1Aw.jpg
 https://www.instagram.com/p/DTpF6-CEePO/ |  |  |  | 방문
-https://www.instagram.com/p/Dc5Pf7HEzGu/ |  | @트립고잉 tripgoing | 2026-09-04 | 방문
-https://www.instagram.com/p/DdV0J_4GRId/ |  | @카페생각 | 2026-09-16 | 방문
-https://www.instagram.com/p/DTXyZCqkfX2/ |  | @혁크 | 2026-01-11 | 방문
+https://www.instagram.com/p/Dc5Pf7HEzGu/ |  | @트립고잉 tripgoing | 2026-09-04 | 방문 | img/voices/ig-Dc5Pf7HEzGu.jpg
+https://www.instagram.com/p/DdV0J_4GRId/ |  | @카페생각 | 2026-09-16 | 방문 | img/voices/ig-DdV0J_4GRId.jpg
+https://www.instagram.com/p/DTXyZCqkfX2/ |  | @혁크 | 2026-01-11 | 방문 | img/voices/ig-DTXyZCqkfX2.jpg
 https://www.instagram.com/p/CwpR6FwvD-g/ |  |  |  | 방문
-https://www.instagram.com/p/DgE5qZqjAnp/ |  | @공항철도 arex 空港鉄道 机场铁路 | 2026-11-23 | 방문
+https://www.instagram.com/p/DgE5qZqjAnp/ |  | @공항철도 arex 空港鉄道 机场铁路 | 2026-11-23 | 방문 | img/voices/ig-DgE5qZqjAnp.jpg
 https://www.instagram.com/p/DgfAyi0hL8C/ |  |  |  | 방문
 https://www.instagram.com/p/CwpalCNymi6/ |  |  |  | 방문
-https://www.instagram.com/p/DXqmCl-CW-4/ | 한강이 내려다보이는 카페에 앉아 있으면, 마음도 자연스레 잔잔해진다. |  |  | 방문
-https://www.instagram.com/p/DhUIvSwH-4t/ |  | @퓨쳐플래너 심미래 | 2026-12-23 | 방문
-https://www.instagram.com/p/DdikuMBDuPR/ |  | @잇잇매거진 | 2026-09-21 | 방문
-https://www.instagram.com/p/Dd6Tkh9lGoA/ |  | @프렌들리훈 | 2026-09-30 | 방문
-https://www.instagram.com/p/DQnmHYvk3ej/ |  | @서울을 즐겨라 서울맛집 서울카페 서울여행 서울가볼만한곳 | 2025-11-03 | 방문
+https://www.instagram.com/p/DXqmCl-CW-4/ | 한강이 내려다보이는 카페에 앉아 있으면, 마음도 자연스레 잔잔해진다. |  |  | 방문 | img/voices/ig-DXqmCl-CW-4.jpg
+https://www.instagram.com/p/DhUIvSwH-4t/ |  | @퓨쳐플래너 심미래 | 2026-12-23 | 방문 | img/voices/ig-DhUIvSwH-4t.jpg
+https://www.instagram.com/p/DdikuMBDuPR/ |  | @잇잇매거진 | 2026-09-21 | 방문 | img/voices/ig-DdikuMBDuPR.jpg
+https://www.instagram.com/p/Dd6Tkh9lGoA/ |  | @프렌들리훈 | 2026-09-30 | 방문 | img/voices/ig-Dd6Tkh9lGoA.jpg
+https://www.instagram.com/p/DQnmHYvk3ej/ |  | @서울을 즐겨라 서울맛집 서울카페 서울여행 서울가볼만한곳 | 2025-11-03 | 방문 | img/voices/ig-DQnmHYvk3ej.jpg
 https://www.instagram.com/p/DgzLbIaB7ca/ |  |  |  | 방문
 https://www.instagram.com/p/C3kZyzgP0Rw/ |  |  |  | 방문
-https://www.instagram.com/p/DYex5TqJh2n/ | Photo by 박재범 in Seoul, South Korea with @seoul_official, and |  |  | 방문
-https://www.instagram.com/p/De4TTaxk_IG/ | 머릿속이 복잡하거나 뻥 뚫린 기분이 필요할때 이곳으로 가자. 특히 요즘처럼 노을이 예쁜 날, 가만히 앉아서  |  |  | 방문
-https://www.instagram.com/p/Dg5l077j5gB/ |  | @후니의 여행 | 2026-12-13 | 방문
+https://www.instagram.com/p/DYex5TqJh2n/ | Photo by 박재범 in Seoul, South Korea with @seoul_official, and |  |  | 방문 | img/voices/ig-DYex5TqJh2n.jpg
+https://www.instagram.com/p/De4TTaxk_IG/ | 머릿속이 복잡하거나 뻥 뚫린 기분이 필요할때 이곳으로 가자. 특히 요즘처럼 노을이 예쁜 날, 가만히 앉아서 |  |  | 방문 | img/voices/ig-De4TTaxk_IG.jpg
+https://www.instagram.com/p/Dg5l077j5gB/ |  | @후니의 여행 | 2026-12-13 | 방문 | img/voices/ig-Dg5l077j5gB.jpg
 https://www.instagram.com/p/Cknjs5WAKqM/ |  |  |  | 방문
-https://www.instagram.com/p/DcLkKqDo6iU/ |  | @후애 | 2026-08-18 | 방문
-https://www.instagram.com/p/DFAm2vlzzTD/ |  | @해질녘 서울 I 해서 | 2025-01-19 | 방문
-https://www.instagram.com/p/DSHPdgVEzCe/ |  | @여행예요미 | 2025-12-10 | 방문
+https://www.instagram.com/p/DcLkKqDo6iU/ |  | @후애 | 2026-08-18 | 방문 | img/voices/ig-DcLkKqDo6iU.jpg
+https://www.instagram.com/p/DFAm2vlzzTD/ |  | @해질녘 서울 I 해서 | 2025-01-19 | 방문 | img/voices/ig-DFAm2vlzzTD.jpg
+https://www.instagram.com/p/DSHPdgVEzCe/ |  | @여행예요미 | 2025-12-10 | 방문 | img/voices/ig-DSHPdgVEzCe.jpg
 https://www.instagram.com/p/DaXmnXSxC0m/ |  |  |  | 방문
-https://www.instagram.com/p/Dc_OdxqEpcX/ |  | @사진 ㅣ 순간을 담다 | 2026-09-07 | 방문
+https://www.instagram.com/p/Dc_OdxqEpcX/ |  | @사진 ㅣ 순간을 담다 | 2026-09-07 | 방문 | img/voices/ig-Dc_OdxqEpcX.jpg
 https://www.instagram.com/p/DcBeEN6Ty-6/ |  |  |  | 방문
-https://www.instagram.com/p/DX0jtuViXwd/ |  | @콜렉티드무드 | 2026-05-01 | 방문
-https://www.instagram.com/p/DgFQVp7oMTn/ |  | @치치˖⭑｡ | 2026-11-23 | 방문
+https://www.instagram.com/p/DX0jtuViXwd/ |  | @콜렉티드무드 | 2026-05-01 | 방문 | img/voices/ig-DX0jtuViXwd.jpg
+https://www.instagram.com/p/DgFQVp7oMTn/ |  | @치치˖⭑｡ | 2026-11-23 | 방문 | img/voices/ig-DgFQVp7oMTn.jpg
 https://www.instagram.com/p/DGNQKHvzfTU/ |  |  |  | 방문
-https://www.instagram.com/p/C5AQNiLBsAN/ |  | @꾸시 | 2024-03-26 | 방문
-https://www.instagram.com/p/DK9l_XHpiwu/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2025-06-16 | 방문
+https://www.instagram.com/p/C5AQNiLBsAN/ |  | @꾸시 | 2024-03-26 | 방문 | img/voices/ig-C5AQNiLBsAN.jpg
+https://www.instagram.com/p/DK9l_XHpiwu/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2025-06-16 | 방문 | img/voices/ig-DK9l_XHpiwu.jpg
 https://www.instagram.com/p/C7xpfwShQhZ/ |  |  |  | 방문
 https://www.instagram.com/p/DSerXuFEk2U/ |  |  |  | 방문
 https://www.instagram.com/p/DGAvd27y93k/ |  |  |  | 방문
-https://www.instagram.com/p/DeyExD0CW9W/ |  | @서울맛집⎜서울잇츠 | 2026-10-21 | 방문
-https://www.instagram.com/p/DbXW3k9icRQ/ |  | @김길태 | 2026-07-28 | 방문
+https://www.instagram.com/p/DeyExD0CW9W/ |  | @서울맛집⎜서울잇츠 | 2026-10-21 | 방문 | img/voices/ig-DeyExD0CW9W.jpg
+https://www.instagram.com/p/DbXW3k9icRQ/ |  | @김길태 | 2026-07-28 | 방문 | img/voices/ig-DbXW3k9icRQ.jpg
 https://www.instagram.com/p/Cg_Zxc6DfsG/ |  |  |  | 방문
 https://www.instagram.com/p/Dgg7bPxxMfR/ |  |  |  | 방문
-https://www.instagram.com/p/DbSXKg7CaKX/ |  | @김길태 | 2026-07-26 | 방문
-https://www.instagram.com/p/DSj8cX6iZjf/ |  | @동키 | 2025-12-22 | 방문
+https://www.instagram.com/p/DbSXKg7CaKX/ |  | @김길태 | 2026-07-26 | 방문 | img/voices/ig-DbSXKg7CaKX.jpg
+https://www.instagram.com/p/DSj8cX6iZjf/ |  | @동키 | 2025-12-22 | 방문 | img/voices/ig-DSj8cX6iZjf.jpg
 https://www.instagram.com/p/DdBecwEB8sZ/ |  |  |  | 방문
-https://www.instagram.com/p/DRw1L9sEm6B/ | 채그로 루프탑 뷰는 언제 봐도...👍 |  |  | 방문
+https://www.instagram.com/p/DRw1L9sEm6B/ | 채그로 루프탑 뷰는 언제 봐도...👍 |  |  | 방문 | img/voices/ig-DRw1L9sEm6B.jpg
 https://www.instagram.com/p/DhE1PtuEhl3/ |  | @피플(PEEPLE) | 2026-12-17 | 방문
-https://www.instagram.com/p/DV0ar9WkdVA/ |  | @yong(龍) | 2026-03-13 | 방문
-https://www.instagram.com/p/DOLANOPAL79/ |  | @맛파민 | 2025-09-04 | 방문
-https://www.instagram.com/p/Dbkmp6wkfh1/ |  | @이성우 - Travel PhotoGrapher | 2026-08-03 | 방문
-https://www.instagram.com/p/C7wegqCp6ni/ |  | @노마드워커 | 2024-06-03 | 방문
-https://www.instagram.com/p/DXOlGx0EzH0/ |  | @공간공간 | 2026-04-17 | 방문
-https://www.instagram.com/p/DBqA_wtpc0y/ | 마포 노을, 야경뷰로 입소문 난 명소 대공개💗 |  |  | 방문
+https://www.instagram.com/p/DV0ar9WkdVA/ |  | @yong(龍) | 2026-03-13 | 방문 | img/voices/ig-DV0ar9WkdVA.jpg
+https://www.instagram.com/p/DOLANOPAL79/ |  | @맛파민 | 2025-09-04 | 방문 | img/voices/ig-DOLANOPAL79.jpg
+https://www.instagram.com/p/Dbkmp6wkfh1/ |  | @이성우 - Travel PhotoGrapher | 2026-08-03 | 방문 | img/voices/ig-Dbkmp6wkfh1.jpg
+https://www.instagram.com/p/C7wegqCp6ni/ |  | @노마드워커 | 2024-06-03 | 방문 | img/voices/ig-C7wegqCp6ni.jpg
+https://www.instagram.com/p/DXOlGx0EzH0/ |  | @공간공간 | 2026-04-17 | 방문 | img/voices/ig-DXOlGx0EzH0.jpg
+https://www.instagram.com/p/DBqA_wtpc0y/ | 마포 노을, 야경뷰로 입소문 난 명소 대공개💗 |  |  | 방문 | img/voices/ig-DBqA_wtpc0y.jpg
 https://www.instagram.com/p/DgzjOPYToQc/ |  |  |  | 방문
 https://www.instagram.com/p/DgkXnmeoxdl/ | 하루가 저물어가는 시간, 창밖으로 천천히 물드는 노을. |  |  | 방문
-https://www.instagram.com/p/Dd06OhMjnk5/ |  | @시티호퍼스ㅣ글로벌 트렌드 매거진 | 2026-09-28 | 방문
+https://www.instagram.com/p/Dd06OhMjnk5/ |  | @시티호퍼스ㅣ글로벌 트렌드 매거진 | 2026-09-28 | 방문 | img/voices/ig-Dd06OhMjnk5.jpg
 https://www.instagram.com/p/De1Ahu9BdCE/ |  |  |  | 방문
-https://www.instagram.com/p/C2oYAw5Pmat/ |  | @아이디얼 컷 | 2024-01-27 | 방문
-https://www.instagram.com/p/CXveVs8viJd/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2021-12-21 | 방문
-https://www.instagram.com/p/DRR5Vr8ksl7/ |  | @해질녘 서울 I 해서 | 2025-11-20 | 방문
-https://www.instagram.com/p/DJ6mB6fTta-/ | 시원한 야경을 볼 수 있는 카페 |  |  | 방문
+https://www.instagram.com/p/C2oYAw5Pmat/ |  | @아이디얼 컷 | 2024-01-27 | 방문 | img/voices/ig-C2oYAw5Pmat.jpg
+https://www.instagram.com/p/CXveVs8viJd/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2021-12-21 | 방문 | img/voices/ig-CXveVs8viJd.jpg
+https://www.instagram.com/p/DRR5Vr8ksl7/ |  | @해질녘 서울 I 해서 | 2025-11-20 | 방문 | img/voices/ig-DRR5Vr8ksl7.jpg
+https://www.instagram.com/p/DJ6mB6fTta-/ | 시원한 야경을 볼 수 있는 카페 |  |  | 방문 | img/voices/ig-DJ6mB6fTta-.jpg
 https://www.instagram.com/p/C3Z0PW4voht/ |  |  |  | 방문
-https://www.instagram.com/p/DWMG7c1mD1M/ |  | @채그로 | 2026-03-22 | 방문
-https://www.instagram.com/p/DhSD97cIK63/ | 마포 채그로의 아치형 목재 보와 통창 아래 햇빛이 긴 테이블에 비친다. 두 쪽 읽고 노을, 마포 한강뷰 북카 |  |  | 방문
+https://www.instagram.com/p/DWMG7c1mD1M/ |  | @채그로 | 2026-03-22 | 방문 | img/voices/ig-DWMG7c1mD1M.jpg
+https://www.instagram.com/p/DhSD97cIK63/ | 마포 채그로의 아치형 목재 보와 통창 아래 햇빛이 긴 테이블에 비친다. 두 쪽 읽고 노을, 마포 한강뷰 북카 |  |  | 방문 | img/voices/ig-DhSD97cIK63.jpg
 https://www.instagram.com/p/DgHUgnOsfUT/ |  |  |  | 방문
 https://www.instagram.com/p/Ddx7HgNTTp8/ |  |  |  | 방문
 https://www.instagram.com/p/DDWukctJxPw/ |  |  |  | 방문
 https://www.instagram.com/p/DhKDjjJxRBk/ | Photo by 채그로 / 한강뷰카페 북카페 마포카페 공덕카페 여의도카페 용산카페 대형카페 in 채그로 -  |  |  | 방문
 https://www.instagram.com/p/DLPdzYHSz0l/ |  |  |  | 방문
 https://www.instagram.com/p/C6I5NRxP7M2/ |  |  |  | 방문
-https://www.instagram.com/p/DXHSkEKk0Ii/ | 저의 마포역 최애 카페입니다🔥🔥 |  |  | 방문
-https://www.instagram.com/p/Dds5OTyo8kk/ |  | @독휴감 l 북스타그램 · 책리뷰 · 독서기록 | 2026-09-25 | 방문
-https://www.instagram.com/p/DY6yeaSny4m/ |  | @서울플래닛 | 2026-05-29 | 방문
-https://www.instagram.com/p/DJqNu3YPWxS/ |  | @홍대 연남 합정에서 뭐 하지? 홍대맛집 연남맛집 합정맛집 홍대카페 연남카페 | 2025-05-14 | 방문
+https://www.instagram.com/p/DXHSkEKk0Ii/ | 저의 마포역 최애 카페입니다🔥🔥 |  |  | 방문 | img/voices/ig-DXHSkEKk0Ii.jpg
+https://www.instagram.com/p/Dds5OTyo8kk/ |  | @독휴감 l 북스타그램 · 책리뷰 · 독서기록 | 2026-09-25 | 방문 | img/voices/ig-Dds5OTyo8kk.jpg
+https://www.instagram.com/p/DY6yeaSny4m/ |  | @서울플래닛 | 2026-05-29 | 방문 | img/voices/ig-DY6yeaSny4m.jpg
+https://www.instagram.com/p/DJqNu3YPWxS/ |  | @홍대 연남 합정에서 뭐 하지? 홍대맛집 연남맛집 합정맛집 홍대카페 연남카페 | 2025-05-14 | 방문 | img/voices/ig-DJqNu3YPWxS.jpg
 https://www.instagram.com/p/Dau1YG5hHjk/ |  |  |  | 방문
-https://www.instagram.com/p/DD9JsEEzLw8/ |  | @데이트립 | 2024-12-24 | 방문
+https://www.instagram.com/p/DD9JsEEzLw8/ |  | @데이트립 | 2024-12-24 | 방문 | img/voices/ig-DD9JsEEzLw8.jpg
 https://www.instagram.com/p/DgHZfzNxSQA/ |  |  |  | 방문
-https://www.instagram.com/p/DAUcLvaS2zQ/ |  | @서울 핫플레이스 / 서울맛집 서울카페 서울여행 | 2024-09-24 | 방문
-https://www.instagram.com/p/DHa9ojKp-2V/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2025-03-20 | 방문
+https://www.instagram.com/p/DAUcLvaS2zQ/ |  | @서울 핫플레이스 / 서울맛집 서울카페 서울여행 | 2024-09-24 | 방문 | img/voices/ig-DAUcLvaS2zQ.jpg
+https://www.instagram.com/p/DHa9ojKp-2V/ |  | @블림프 오피셜 ㅣ 공간 • 팝업 • 라이프스타일 | 2025-03-20 | 방문 | img/voices/ig-DHa9ojKp-2V.jpg
 https://www.instagram.com/p/DgO_xt1REKQ/ |  |  |  | 방문
-https://www.instagram.com/p/Df3f2FSDsZP/ |  | @채그로 | 2026-11-17 | 방문
-https://www.instagram.com/p/DbZ_zo3GY9n/ |  | @Editor 알아서 | 2026-07-29 | 방문
-https://www.instagram.com/p/Dbu6tkWkUXD/ |  | @서울시티투어 타이거버스 Seoul City Tour Tigerbus | 2026-08-07 | 방문
+https://www.instagram.com/p/Df3f2FSDsZP/ |  | @채그로 | 2026-11-17 | 방문 | img/voices/ig-Df3f2FSDsZP.jpg
+https://www.instagram.com/p/DbZ_zo3GY9n/ |  | @Editor 알아서 | 2026-07-29 | 방문 | img/voices/ig-DbZ_zo3GY9n.jpg
+https://www.instagram.com/p/Dbu6tkWkUXD/ |  | @서울시티투어 타이거버스 Seoul City Tour Tigerbus | 2026-08-07 | 방문 | img/voices/ig-Dbu6tkWkUXD.jpg
 https://www.instagram.com/p/C_kyxpLNQ-l/ |  |  |  | 방문
 https://www.instagram.com/p/DeBreGmRpzT/ |  |  |  | 방문
 https://www.instagram.com/p/DbrVKqIBI5m/ |  |  |  | 방문
 https://www.instagram.com/p/DbM29QTuNrl/ |  |  |  | 방문
 https://www.instagram.com/p/DJ81m_YRySJ/ |  |  |  | 방문
-https://www.instagram.com/p/DGqGwBqTrSM/ |  | @원 하 | 2025-03-01 | 방문
+https://www.instagram.com/p/DGqGwBqTrSM/ |  | @원 하 | 2025-03-01 | 방문 | img/voices/ig-DGqGwBqTrSM.jpg
 https://www.instagram.com/p/DUxnm_XASqd/ |  |  |  | 방문
 https://www.instagram.com/p/Db5xbyRPoJo/ |  |  |  | 방문
 https://www.instagram.com/p/COgn2OrH52d/ |  | @ソウル市 | 2021-05-05 | 방문
-https://www.instagram.com/p/CTWkiSBBE30/ |  | @서울더핫플 서울맛집 서울카페 서울여행 서울가볼만한곳 | 2021-09-03 | 방문
-https://www.instagram.com/p/DP5wlnck9hv/ |  | @오버드 | 2025-10-17 | 방문
-https://www.instagram.com/p/DbVzHhMFAGI/ |  | @원희 | 2026-07-28 | 방문
-https://www.instagram.com/p/DIa0M_Wyqhl/ |  | @채그로 | 2025-04-14 | 방문
-https://www.instagram.com/p/DQnmJ2IEjAU/ |  | @서울에서 뭐 하지? 서울맛집 서울카페 서울여행 서울가볼만한곳 | 2025-11-03 | 방문
-https://www.instagram.com/p/CuT1Q2Yuymn/ |  | @HYA 히야 | 2023-07-05 | 방문
-https://www.instagram.com/p/C-PSTsatsKr/ |  | @홍대맛집 홍대술집 홍대카페 이태원맛집 이태원카페 | 2024-08-04 | 방문
-https://www.instagram.com/p/DdFZCngkt-6/ |  | @elley | 2026-09-09 | 방문
-https://www.instagram.com/p/CtGyxyxh0Gl/ |  | @To go list | 2023-06-05 | 방문
-https://www.instagram.com/p/DV0TL36gbos/ |  | @얌얌 🐷 | 2026-03-13 | 방문
+https://www.instagram.com/p/CTWkiSBBE30/ |  | @서울더핫플 서울맛집 서울카페 서울여행 서울가볼만한곳 | 2021-09-03 | 방문 | img/voices/ig-CTWkiSBBE30.jpg
+https://www.instagram.com/p/DP5wlnck9hv/ |  | @오버드 | 2025-10-17 | 방문 | img/voices/ig-DP5wlnck9hv.jpg
+https://www.instagram.com/p/DbVzHhMFAGI/ |  | @원희 | 2026-07-28 | 방문 | img/voices/ig-DbVzHhMFAGI.jpg
+https://www.instagram.com/p/DIa0M_Wyqhl/ |  | @채그로 | 2025-04-14 | 방문 | img/voices/ig-DIa0M_Wyqhl.jpg
+https://www.instagram.com/p/DQnmJ2IEjAU/ |  | @서울에서 뭐 하지? 서울맛집 서울카페 서울여행 서울가볼만한곳 | 2025-11-03 | 방문 | img/voices/ig-DQnmJ2IEjAU.jpg
+https://www.instagram.com/p/CuT1Q2Yuymn/ |  | @HYA 히야 | 2023-07-05 | 방문 | img/voices/ig-CuT1Q2Yuymn.jpg
+https://www.instagram.com/p/C-PSTsatsKr/ |  | @홍대맛집 홍대술집 홍대카페 이태원맛집 이태원카페 | 2024-08-04 | 방문 | img/voices/ig-C-PSTsatsKr.jpg
+https://www.instagram.com/p/DdFZCngkt-6/ |  | @elley | 2026-09-09 | 방문 | img/voices/ig-DdFZCngkt-6.jpg
+https://www.instagram.com/p/CtGyxyxh0Gl/ |  | @To go list | 2023-06-05 | 방문 | img/voices/ig-CtGyxyxh0Gl.jpg
+https://www.instagram.com/p/DV0TL36gbos/ |  | @얌얌 🐷 | 2026-03-13 | 방문 | img/voices/ig-DV0TL36gbos.jpg
 https://www.instagram.com/p/CgBTpmzBJsA/ |  | @카즐 서울카페 서울근교카페 신상카페 대형카페 | 2022-07-14 | 방문
 https://www.instagram.com/p/DLSTYWzTKaw/ |  |  |  | 방문
-https://www.instagram.com/p/C5TNZRzS1ps/ |  | @퐁당트립 | 2024-04-03 | 방문
+https://www.instagram.com/p/C5TNZRzS1ps/ |  | @퐁당트립 | 2024-04-03 | 방문 | img/voices/ig-C5TNZRzS1ps.jpg
 https://www.instagram.com/p/DhKBw-Vx_bU/ |  |  |  | 방문
 https://www.instagram.com/p/DcGfzHcBM1b/ |  |  |  | 방문
 

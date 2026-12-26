@@ -153,7 +153,7 @@ async function saveThumb(src, name) {
   try {
     fs.writeFileSync(tmp, Buffer.from(await (await fetch(src)).arrayBuffer()));
     const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', tmp, '-vf',
-      'scale=200:200:force_original_aspect_ratio=increase,crop=200:200', '-q:v', '5', out]);
+      'scale=200:200:force_original_aspect_ratio=increase,crop=200:200', '-frames:v', '1', '-q:v', '5', out]);
     return r.status === 0 ? `img/voices/${name}.jpg` : '';
   } catch { return ''; } finally { fs.rmSync(tmp, { force: true }); }
 }
