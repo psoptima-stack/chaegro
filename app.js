@@ -164,19 +164,31 @@ FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러
   const count=t=>items.filter(v=>match(v,t)).length;
   $('#wallCount').textContent=count('all');
 
-  // 처음에는 120개까지만, "모두 보기"로 펼치기
-  const LIMIT=120; let curType='all', expanded=false;
-  const moreBtn=document.createElement('button'); moreBtn.type='button'; moreBtn.className='link wall-more';
-  wall.after(moreBtn);
+  // 한 페이지에 6줄씩: 화면 너비에 따라 한 줄 칸 수가 바뀌므로 그때그때 계산
+  const ROWS=6; let curType='all', page=1;
+  const pager=document.createElement('nav'); pager.className='wall-pager'; pager.setAttribute('aria-label','후기 페이지');
+  wall.after(pager);
+  const cols=()=>Math.max(1,getComputedStyle(wall).gridTemplateColumns.split(' ').filter(Boolean).length);
   function applyView(){
-    let n=0;
-    [...wall.children].forEach(li=>{
-      const ok=match(items[li.dataset.i],curType);
-      li.classList.toggle('hide',!ok||(!expanded&&n>=LIMIT)); if(ok) n++;
-    });
-    moreBtn.hidden=expanded||n<=LIMIT; moreBtn.textContent=`모두 보기 (${n}개)`;
+    const per=cols()*ROWS;
+    const ok=[...wall.children].filter(li=>match(items[li.dataset.i],curType));
+    const pages=Math.max(1,Math.ceil(ok.length/per)); page=Math.min(page,pages);
+    const from=(page-1)*per, to=from+per;
+    [...wall.children].forEach(li=>li.classList.add('hide'));
+    ok.slice(from,to).forEach(li=>li.classList.remove('hide'));
+    // 페이지 번호: 1 … 4 5 6 … 12 처럼 줄여서
+    const nums=[]; for(let i=1;i<=pages;i++) if(i===1||i===pages||Math.abs(i-page)<=2) nums.push(i); else if(nums[nums.length-1]!=='…') nums.push('…');
+    pager.hidden=pages<2;
+    pager.innerHTML=`<button type="button" data-p="${page-1}" ${page===1?'disabled':''} aria-label="이전 페이지">‹</button>`
+      +nums.map(n=>n==='…'?'<span>…</span>':`<button type="button" data-p="${n}" ${n===page?'aria-current="page"':''}>${n}</button>`).join('')
+      +`<button type="button" data-p="${page+1}" ${page===pages?'disabled':''} aria-label="다음 페이지">›</button>`;
   }
-  moreBtn.onclick=()=>{expanded=true; applyView();};
+  pager.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-p]'); if(!b||b.disabled) return;
+    page=+b.dataset.p; applyView();
+    const top=wall.getBoundingClientRect().top; if(top<0||top>innerHeight*.6) wall.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  });
+  let rz; addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(applyView,150);});
   applyView();
 
   // 등장 효과
@@ -187,7 +199,7 @@ FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러
   $$('.wall-filter button').forEach(b=>b.addEventListener('click',()=>{
     const t=b.dataset.type;
     $$('.wall-filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    curType=t; applyView();
+    curType=t; page=1; applyView();
     $('#wallCount').textContent=count(t);
   }));
 
