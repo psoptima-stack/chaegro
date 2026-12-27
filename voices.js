@@ -12,6 +12,10 @@
    ▸ 목록이 비어 있으면 화면 확인용 "예시" 아이콘이 보입니다.
    ───────────────────────────────────────────────────────────── */
 window.CHAEGRO_VOICES = `
+# 2026-12-28 수집: 블로그 3개, 인스타 0개
+https://blog.naver.com/fuwafuwat1me/224532676161 | 마포 카페 채그로 / 통창 가득 한강뷰가 펼쳐지는 북카페 | dami | 2026-12-27 | 방문 | MjAyNjEyMjdfMjE4/MDAxNzk4MzU4ODAzNjg2.I6eH5DIDaVgfUkahrcJ3RiiEVnO9zkA1ibdfyg8Pk78g.2NzRksS7Zh-VsL9TZ88MNOJb8JTth-7q-ZFjm6GjqGQg.JPEG/IMG%A3%DF1326.jpg
+https://blog.naver.com/keainica/224532585708 | [흥부골숯불갈비] 장안동 돼지갈비 맛집 흥부골숯불갈비 장안본점 내돈내산 | 스윗쩡 | 2026-12-27 | 방문 | MjAyNjEyMjdfMjQ3/MDAxNzk4MzUyNzY3NDk3.YwS1YqFfc5uL16r98FDxt71NQUsYtWd3mtx53mM5wE0g.CM5sPvLAjKnNizcR9Gr-YgstNgV2PZ6SakHxBLuwMI4g.JPEG/KakaoTalk_20261227_145258496_02.jpg
+https://blog.naver.com/shinestarjk/224532545840 | 한파에 가기 좋은 서울·근교 실내 전시·북카페 5곳,2027년 1월 겨울 나들이 | 빛나는별 | 2026-12-27 | 방문 | MjAyNjEyMjdfMjMz/MDAxNzk4MzUwNjIyMDMy.34Vg1D_C-hzzrBiuffVC4t9dXEmDdySvr7z0wD5T_3Mg.gawb5whvYwc1k1m-51HLouMFZUUcjtjw2z4KJYJeXmAg.PNG/900_pickle-1798350613031.png
 # 2026-12-27 수집: 블로그 3개, 인스타 0개
 https://blog.naver.com/sigdorocker/224531512704 | 마포역 카페 채그로, 한강뷰 미쳐따 책 읽기 좋은 카페 | 식도라커 | 2026-12-26 | 방문 | MjAyNjEyMjZfMjMw/MDAxNzk4MjY1OTA3NzU4.QE7ZCVVme9eVgLjfgIlnmrgU8LziqxhVW_uH4Uv3Np8g.eZYiDd_-wC-sYUuVdMJo7vzjEK5lNK1m2SlNQmPjU4wg.JPEG/chaegro_09.jpg
 https://blog.naver.com/mirae428/224531205043 | 서울 버킷리스트 쓰기 좋은 카페 5곳, 설레는 2027년 새해 계획 세우기 | 퓨쳐플래너 쀼쳐마미 | 2026-12-26 | 방문 | MjAyNjEyMjZfMjAw/MDAxNzk4MjQzODQzNTQz.3RK0SgufxeOp9OpNq0WxADr0ZMr2duj354D7MkfvjiIg.tz7eexcqT2usEb_w8vTxE9j5CKf9RMyuokB-mMsaOZMg.PNG/vllo%A3%DFsnapshot.png
