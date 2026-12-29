@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=1226c">
+<link rel="stylesheet" href="style.css?v=1229a">
 </head>
 <body>
 <a class="skip" href="#story">본문 바로가기</a>
@@ -273,7 +273,7 @@
       <p class="eyebrow">Voices</p>
       <h2 class="sec-title">이곳에 머문 사람들</h2>
     </div>
-    <p class="count"><b>1,068</b>개의 후기가<br>쌓였습니다</p>
+    <p class="count"><b id="voiceTotal">0</b>개의 후기가<br>쌓였습니다</p>
   </div>
   <div class="wrap gallery">
     <figure class="ph g1 rv" data-photo="visitor-1.jpg"><span class="ph-label">visitor-1.jpg</span></figure>
@@ -299,11 +299,14 @@
         <button aria-pressed="true" data-type="all">전체</button>
         <button aria-pressed="false" data-type="blog"><span class="ico blog" data-ico="blog"></span>블로그</button>
         <button aria-pressed="false" data-type="insta"><span class="ico insta" data-ico="insta"></span>인스타그램</button>
-        <button aria-pressed="false" data-type="club">독서모임</button>
+      </div>
+      <div class="wall-view" role="group" aria-label="보기 방식">
+        <button type="button" data-view="list" aria-pressed="true" aria-label="목록으로 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>목록</button>
+        <button type="button" data-view="grid" aria-pressed="false" aria-label="사진으로 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2"/></svg>사진</button>
       </div>
     </div>
-    <p class="wall-note">아이콘을 누르면 후기가 작은 새 창으로 열립니다. 이 페이지는 그대로 남아 있어요. <span id="wallSample" hidden>· 지금 보이는 아이콘은 <b>예시</b>입니다.</span></p>
-    <ul class="wall" id="wall"></ul>
+    <p class="wall-note">후기를 누르면 작은 새 창으로 열립니다. 이 페이지는 그대로 남아 있어요. <span id="wallSample" hidden>· 지금 보이는 아이콘은 <b>예시</b>입니다.</span></p>
+    <ul class="wall list" id="wall"></ul>
     <div class="wall-tip" id="wallTip" role="status" aria-live="polite"></div>
   </div>
 
@@ -385,13 +388,13 @@
   <a href="https://smartstore.naver.com/checkngrow" target="_blank" rel="noopener">공간 대여</a>
 </nav>
 
-<script src="voices.js?v=1226c"></script>
-<script src="js/reviews-store.js?v=1226c"></script>
-<script src="js/booklist-store.js?v=1226c"></script>
-<script src="js/club.js?v=1226c"></script>
-<script src="js/archive-data.js?v=1226c"></script>
-<script src="js/archive-books.js?v=1226c"></script>
-<script src="js/archive.js?v=1226c"></script>
-<script src="app.js?v=1226c"></script>
+<script src="voices.js?v=1229a"></script>
+<script src="js/reviews-store.js?v=1229a"></script>
+<script src="js/booklist-store.js?v=1229a"></script>
+<script src="js/club.js?v=1229a"></script>
+<script src="js/archive-data.js?v=1229a"></script>
+<script src="js/archive-books.js?v=1229a"></script>
+<script src="js/archive.js?v=1229a"></script>
+<script src="app.js?v=1229a"></script>
 </body>
 </html>

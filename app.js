@@ -164,22 +164,33 @@ FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러
   const THUMB='https://blogthumb.pstatic.net/';
   const hasPic=v=>v.img&&(v.type==='blog'?/^[\w%./\-]+$/.test(v.img):/^img\/voices\/[\w.\-]+$/.test(v.img));
   const thumb=v=>hasPic(v)
-    ?`<img src="${v.type==='blog'?THUMB+v.img+'?type=s2':v.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('pic');this.remove()"><span class="badge">${ICON[v.type]}</span>`
+    ?`<img src="${v.type==='blog'?THUMB+v.img+'?type=s2':v.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').classList.remove('pic');this.remove()"><span class="badge">${ICON[v.type]}</span>`
     :ICON[v.type];
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const SRC={blog:'네이버 블로그',insta:'인스타그램'};
+  const fmtDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)?d.replace(/-/g,'.'):d;
+  // 목록 보기용 글자: 제목, 작성자 · 날짜, 출처
+  const meta=v=>`<span class="meta"><b>${esc(v.title||(v.type==='insta'?'인스타그램 게시물':'블로그 후기'))}</b>
+    <small><i class="src">${SRC[v.type]}</i>${v.cat==='독서모임'?'<i class="tag">독서모임</i>':''}${[v.author,fmtDate(v.date)].filter(Boolean).map(t=>`<i>${esc(t)}</i>`).join('')}</small></span><span class="go" aria-hidden="true">↗</span>`;
   wall.innerHTML=items.map((v,i)=>`<li class="${v.type}" data-i="${i}" style="transition-delay:${Math.min(i*8,900)}ms">
     <a href="${v.url.replace(/"/g,'&quot;')}" target="_blank" rel="noopener" data-i="${i}" class="${!v.sample&&seen[v.url]?'seen':''}${hasPic(v)?' pic':''}"
-       aria-label="${label(v).replace(/"/g,'&quot;')}">${thumb(v)}</a></li>`).join('');
-  const match=(v,t)=>t==='all'||(t==='club'?v.cat==='독서모임':v.type===t);
+       aria-label="${label(v).replace(/"/g,'&quot;')}"><span class="tile">${thumb(v)}</span>${meta(v)}</a></li>`).join('');
+  // 독서모임 후기도 블로그·인스타에 함께 들어감(따로 거르지 않음)
+  const match=(v,t)=>t==='all'||v.type===t;
   const count=t=>items.filter(v=>match(v,t)).length;
   $('#wallCount').textContent=count('all');
+  if($('#voiceTotal')&&!sample) $('#voiceTotal').textContent=count('all').toLocaleString('ko-KR');
 
   // 한 페이지에 6줄씩: 화면 너비에 따라 한 줄 칸 수가 바뀌므로 그때그때 계산
-  const ROWS=6; let curType='all', page=1;
+  // 목록 보기: 한 페이지에 8줄(컴퓨터는 2칸이라 16개)
+  let view='list';
+  const rows=()=>view==='list'?8:6;
+  let curType='all', page=1;
   const pager=document.createElement('nav'); pager.className='wall-pager'; pager.setAttribute('aria-label','후기 페이지');
   wall.after(pager);
   const cols=()=>Math.max(1,getComputedStyle(wall).gridTemplateColumns.split(' ').filter(Boolean).length);
   function applyView(){
-    const per=cols()*ROWS;
+    const per=cols()*rows();
     const ok=[...wall.children].filter(li=>match(items[li.dataset.i],curType));
     const pages=Math.max(1,Math.ceil(ok.length/per)); page=Math.min(page,pages);
     const from=(page-1)*per, to=from+per;
@@ -204,6 +215,14 @@ FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러
   if(reduce) wall.classList.add('in');
   else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){wall.classList.add('in'); o.disconnect();}},{threshold:.1}).observe(wall);
 
+  // 보기 방식: 목록 / 사진
+  $$('.wall-view button').forEach(b=>b.addEventListener('click',()=>{
+    view=b.dataset.view;
+    $$('.wall-view button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    wall.classList.toggle('list',view==='list'); hideTip();
+    page=1; applyView();
+  }));
+
   // 필터
   $$('.wall-filter button').forEach(b=>b.addEventListener('click',()=>{
     const t=b.dataset.type;
@@ -214,8 +233,8 @@ FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러
 
   // 말풍선: 마우스를 올리거나 키보드로 고르면 제목·작성자 표시
   const tip=$('#wallTip'), box=$('.wall-wrap');
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function showTip(a){
+    if(view==='list') return;
     const v=items[a.dataset.i], r=a.getBoundingClientRect(), b=box.getBoundingClientRect();
     tip.innerHTML=`<em>${NAME[v.type].toUpperCase()}${v.cat?' · '+v.cat:''}${v.sample?' · 예시':''}</em><br>${esc(v.title||'방문 후기')}<small>${esc([v.author,v.date].filter(Boolean).join(' · ')||'눌러서 새 창으로 보기')}</small>`;
     tip.classList.add('on');
@@ -223,7 +242,7 @@ FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러
     let x=r.left-b.left+r.width/2-w/2; x=Math.max(0,Math.min(x,b.width-w));
     tip.style.left=x+'px'; tip.style.top=(r.top-b.top-tip.offsetHeight-10)+'px';
   }
-  const hideTip=()=>tip.classList.remove('on');
+  function hideTip(){tip.classList.remove('on');}
   wall.addEventListener('mouseover',e=>{const a=e.target.closest('a'); if(a) showTip(a);});
   wall.addEventListener('mouseleave',hideTip);
   wall.addEventListener('focusin',e=>{const a=e.target.closest('a'); if(a) showTip(a);});
