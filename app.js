@@ -179,7 +179,8 @@ FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러
   const match=(v,t)=>t==='all'||v.type===t;
   const count=t=>items.filter(v=>match(v,t)).length;
   $('#wallCount').textContent=count('all');
-  if($('#voiceTotal')&&!sample) $('#voiceTotal').textContent=count('all').toLocaleString('ko-KR');
+  // 위쪽 큰 숫자 = 블로그·인스타 후기 + 독서모임 글 후기
+  if($('#voiceTotal')&&!sample) $('#voiceTotal').textContent=(count('all')+(+($('#clubVoiceBtn')||{dataset:{}}).dataset.count||0)).toLocaleString('ko-KR');
 
   // 한 페이지에 6줄씩: 화면 너비에 따라 한 줄 칸 수가 바뀌므로 그때그때 계산
   // 목록 보기: 한 페이지에 8줄(컴퓨터는 2칸이라 16개)

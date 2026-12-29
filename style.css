@@ -399,6 +399,39 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .wall.list .tile{width:56px;height:56px;border-radius:10px}
   .wall.list .meta b{font-size:14px}
 }
+/* 독서모임 글 후기 버튼 · 목록 */
+.club-voice-btn{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:7px 15px;border-radius:99px;border:1px solid var(--brass);color:#8a6a3a;background:rgba(184,146,90,.08);transition:.2s}
+.club-voice-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.club-voice-btn:hover{background:rgba(184,146,90,.16)}
+.club-voice-btn[aria-pressed="true"]{background:var(--brass);color:#fff}
+.wall-view.off{opacity:.45}
+.cv{scroll-margin-top:96px}
+.cv-search{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.cv-search input{flex:1;max-width:420px;height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.5);font:inherit;font-size:14px;color:var(--ink)}
+.cv-search input:focus{outline:none;border-color:var(--brass);background:var(--paper)}
+.cv-search span{font-size:13px;color:var(--brass);font-weight:600}
+.cv-list{border-top:1px solid var(--line)}
+.cv-item{border-bottom:1px solid var(--line)}
+.cv-head{display:grid;grid-template-columns:minmax(0,1fr);width:100%;text-align:left;padding:24px 8px 22px;color:var(--ink);transition:background .2s}
+.cv-head:hover{background:rgba(255,255,255,.3)}
+.cv-book{font-size:12px;font-weight:600;color:var(--brass);letter-spacing:-.01em;margin-bottom:6px}
+.cv-book::before{content:"『"}.cv-book::after{content:"』"}
+.cv-title{font-family:var(--serif);font-size:clamp(17px,1.5vw,20px);line-height:1.45;letter-spacing:-.035em}
+.cv-ex{max-width:860px;margin-top:8px;font-size:14px;line-height:1.75;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cv-head[aria-expanded="true"] .cv-ex{display:none}
+.cv-meta{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--muted)}
+.cv-meta i{font-style:normal;color:rgba(27,27,24,.25)}
+.cv-more{margin-left:auto;font-style:normal;font-weight:600;color:var(--ink-2)}
+.cv-more::after{content:" ↓"}
+.cv-head[aria-expanded="true"] .cv-more::after{content:" ↑"}
+.cv-body{padding:0 8px 28px;max-width:760px}
+.cv-body p{font-size:15px;line-height:1.95;color:var(--ink-2);margin-bottom:.9em}
+.cv-empty{padding:48px 0;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:900px){
+  .club-voice-btn{order:3}
+  .cv-head{padding:20px 4px 18px}
+  .cv-body{padding:0 4px 24px}
+}
 @media (max-width:1080px){
   .nav{gap:20px}
   .visit-grid{grid-template-columns:1fr 1fr}

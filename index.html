@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=1229a">
+<link rel="stylesheet" href="style.css?v=1229c">
 </head>
 <body>
 <a class="skip" href="#story">본문 바로가기</a>
@@ -294,7 +294,7 @@
   <!-- 블로그·인스타 후기 아이콘 벽: 목록은 voices.js 에서 관리 -->
   <div class="wrap wall-wrap">
     <div class="wall-hd" id="stories">
-      <h3><span class="ico blog" data-ico="blog"></span> 블로그와 <span class="ico insta" data-ico="insta"></span> 인스타그램에 남겨진 이야기 <b id="wallCount">0</b></h3>
+      <h3><span class="wall-ttl"><span class="ico blog" data-ico="blog"></span> 블로그와 <span class="ico insta" data-ico="insta"></span> 인스타그램에 남겨진 이야기</span> <b id="wallCount">0</b></h3>
       <div class="wall-filter" role="group" aria-label="후기 종류">
         <button aria-pressed="true" data-type="all">전체</button>
         <button aria-pressed="false" data-type="blog"><span class="ico blog" data-ico="blog"></span>블로그</button>
@@ -304,10 +304,17 @@
         <button type="button" data-view="list" aria-pressed="true" aria-label="목록으로 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>목록</button>
         <button type="button" data-view="grid" aria-pressed="false" aria-label="사진으로 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2"/></svg>사진</button>
       </div>
+      <button type="button" class="club-voice-btn" id="clubVoiceBtn" aria-pressed="false" data-count="1071" data-v="1229"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.5-1 4.8-.8 7 .8 2.2-1.6 4.5-1.8 7-.8v11c-2.5-1-4.8-.8-7 .8-2.2-1.6-4.5-1.8-7-.8zM10 5.3v11"/></svg>독서모임 후기</button>
     </div>
     <p class="wall-note">후기를 누르면 작은 새 창으로 열립니다. 이 페이지는 그대로 남아 있어요. <span id="wallSample" hidden>· 지금 보이는 아이콘은 <b>예시</b>입니다.</span></p>
     <ul class="wall list" id="wall"></ul>
     <div class="wall-tip" id="wallTip" role="status" aria-live="polite"></div>
+    <!-- 독서모임 글 후기: js/club-voices.js (운영 사이트 후기 게시판에서 옮겨 옴) -->
+    <div class="cv" id="clubVoices" hidden>
+      <div class="cv-search"><input type="search" id="cvSearch" placeholder="책 제목, 후기 내용, 이름으로 찾기" aria-label="독서모임 후기 검색"><span id="cvHits" aria-live="polite"></span></div>
+      <ol class="cv-list" id="cvList"></ol>
+      <nav class="wall-pager" id="cvPager" aria-label="독서모임 후기 페이지"></nav>
+    </div>
   </div>
 
   <div class="wrap voices-cta">
@@ -388,13 +395,14 @@
   <a href="https://smartstore.naver.com/checkngrow" target="_blank" rel="noopener">공간 대여</a>
 </nav>
 
-<script src="voices.js?v=1229a"></script>
-<script src="js/reviews-store.js?v=1229a"></script>
-<script src="js/booklist-store.js?v=1229a"></script>
-<script src="js/club.js?v=1229a"></script>
-<script src="js/archive-data.js?v=1229a"></script>
-<script src="js/archive-books.js?v=1229a"></script>
-<script src="js/archive.js?v=1229a"></script>
-<script src="app.js?v=1229a"></script>
+<script src="voices.js?v=1229c"></script>
+<script src="js/reviews-store.js?v=1229c"></script>
+<script src="js/booklist-store.js?v=1229c"></script>
+<script src="js/club.js?v=1229c"></script>
+<script src="js/archive-data.js?v=1229c"></script>
+<script src="js/archive-books.js?v=1229c"></script>
+<script src="js/archive.js?v=1229c"></script>
+<script src="app.js?v=1229c"></script>
+<script src="js/club-voices-ui.js?v=1229c"></script>
 </body>
 </html>
