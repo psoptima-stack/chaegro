@@ -83,7 +83,7 @@ function create_(r) {
   if (n >= 30) return { ok: false, error: '잠시 뒤 다시 시도해 주세요.' };
   cache.put('rate', String(n + 1), 600);
 
-  const id = Utilities.getUuid().slice(0, 8);
+  const id = 'v' + Utilities.getUuid().slice(0, 8); // 글자로 시작해야 시트가 숫자로 바꾸지 않음
   sheet_().appendRow([id, date, item.theme, item.book, item.title, item.name, item.body, rating || '', 'Y', new Date(), hash_(pw), 'v2 사이트']);
   sheet_().getRange(sheet_().getLastRow(), 2).setNumberFormat('@').setValue(date);
   clearCache_();
