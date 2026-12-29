@@ -46,15 +46,11 @@ function fromArchive(){
     return {month,title:'',posterSrc:`img/archive/${d.imgs[0]}.jpg`,books};
   });
 }
-B.months().then(all=>{
-  const real=all.filter(m=>!m.sample);
-  if(real.length){
-    months=real.filter(m=>m.month<=thisMonth); // 미래 달은 미리 올려 둬도 그달이 되면 보임
-    if(!months.length) months=real;
-  } else months=fromArchive();
-  if(!months.length) months=all;
-  mi=0; renderMonth();
-}).catch(()=>{months=fromArchive(); mi=0; renderMonth();});
+// 이달의 책은 모든 방문자에게 똑같이 보이도록 지난 책 목록(js/archive-data.js·archive-books.js)에서만 가져옴.
+// (관리자 페이지에서 올린 달은 그 브라우저에만 저장돼 다른 사람에게 보이지 않으므로 쓰지 않음)
+// archive-data.js 가 이 파일 뒤에 실리므로, 모든 스크립트가 실린 뒤 그림
+const showMonths=()=>{months=fromArchive(); mi=0; renderMonth();};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',showMonths):setTimeout(showMonths);
 $('mPrev').onclick=()=>{if(mi<months.length-1){mi++; renderMonth();}};
 $('mNext').onclick=()=>{if(mi>0){mi--; renderMonth();}};
 
