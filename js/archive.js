@@ -16,7 +16,8 @@ $('arYears').addEventListener('keydown',e=>{
   const i=years.indexOf(year), n=years[(i+d+years.length)%years.length];
   year=n; render(); $('arYears').querySelector(`[data-y="${n}"]`).focus();
 });
-$('arCount').textContent=DATA.length+'장';
+$('arCount').textContent=DATA.filter(d=>d.imgs.length).length+'장';
+const pages=d=>Math.max(1,d.imgs.length); // 포스터가 없는 달도 한 장으로 셈
 const BOOKS=window.CHAEGRO_ARCHIVE_BOOKS||{};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=d=>{const [,m,dd]=d.split('-'); return `${+m}.${+dd}`;};
@@ -27,8 +28,9 @@ function render(){
   [...$('arYears').children].forEach(b=>{const on=+b.dataset.y===year; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1;});
   list=DATA.filter(d=>d.year===year);
   if(!list.length){ $('arGrid').innerHTML=`<li class="ar-empty">${year}년 책 목록과 포스터는 매 분기 시작 전에 올라옵니다.</li>`; return; }
-  $('arGrid').innerHTML=list.map((d,i)=>`<li><button type="button" data-i="${i}" aria-label="${d.label} 포스터 크게 보기">
-    <div class="th"><img src="${IMG}${d.imgs[0]}-s.jpg" alt="" loading="lazy">${d.imgs.length>1?`<span class="n">${d.imgs.length}장</span>`:''}</div>
+  $('arGrid').innerHTML=list.map((d,i)=>`<li><button type="button" data-i="${i}" aria-label="${d.label} ${d.imgs.length?'포스터 크게 보기':'책 목록 보기'}">
+    ${d.imgs.length?`<div class="th"><img src="${IMG}${d.imgs[0]}-s.jpg" alt="" loading="lazy">${d.imgs.length>1?`<span class="n">${d.imgs.length}장</span>`:''}</div>`
+      :`<div class="th txt"><em>${d.label.replace(/^(\d{4})년 /,'$1 · ')}</em><ol>${(BOOKS[d.id]||[]).map(b=>`<li class="${b.k?'k':''}">${esc(b.t)}</li>`).join('')}</ol><span>포스터 없이 목록만 남아 있어요</span></div>`}
     <b>${d.label.replace(/^\d{4}년 /,'')}</b>${d.check?'<small>연도 확인 필요</small>':''}</button></li>`).join('');
 }
 render();
@@ -36,17 +38,19 @@ render();
 // 크게 보기: 같은 연도 안에서 좌우로 넘김, 여러 장이면 장마다 넘김
 const view=$('arView'), img=$('arImg');
 function show(){
-  const d=list[cur]; img.src=IMG+d.imgs[page]+'.jpg'; img.alt=d.label+' 독서모임 포스터';
+  const d=list[cur];
+  view.classList.toggle('no-poster',!d.imgs.length);
+  if(d.imgs.length){ img.src=IMG+d.imgs[page]+'.jpg'; img.alt=d.label+' 독서모임 포스터'; } else { img.removeAttribute('src'); img.alt=''; }
   $('arLabel').textContent=d.label;
   $('arPage').textContent=d.imgs.length>1?`${page+1} / ${d.imgs.length}`:'';
   $('arBooks').innerHTML=(BOOKS[d.id]||[]).map(b=>`<li class="${b.k?'muted':''}"><time>${md(b.d)}</time><span>${esc(b.t)}${b.th?`<span class="th">${esc(b.th)}</span>`:''}</span>${b.a?`<small>${esc(b.a)}</small>`:''}</li>`).join('')||'<li class="muted"><span>목록 준비 중</span></li>';
   $('arPrev').disabled=cur===0&&page===0;
-  $('arNext').disabled=cur===list.length-1&&page===d.imgs.length-1;
+  $('arNext').disabled=cur===list.length-1&&page===pages(d)-1;
 }
 function step(n){
   const d=list[cur];
-  if(n>0){ if(page<d.imgs.length-1) page++; else if(cur<list.length-1){cur++; page=0;} }
-  else { if(page>0) page--; else if(cur>0){cur--; page=list[cur].imgs.length-1;} }
+  if(n>0){ if(page<pages(d)-1) page++; else if(cur<list.length-1){cur++; page=0;} }
+  else { if(page>0) page--; else if(cur>0){cur--; page=pages(list[cur])-1;} }
   show();
 }
 $('arGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]'); if(!b) return; cur=+b.dataset.i; page=0; show(); view.showModal();});

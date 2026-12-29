@@ -43,7 +43,7 @@ function fromArchive(){
   return A.map(d=>{
     const books=(BK[d.id]||[]).map(b=>({date:b.d,title:b.k==='off'?b.t+' (쉬는 주)':b.t,off:b.k==='off',author:b.a||'',theme:b.th||''}));
     const month=books.length?books[0].date.slice(0,7):`${d.year}-01`;
-    return {month,title:'',posterSrc:`img/archive/${d.imgs[0]}.jpg`,books};
+    return {month,title:'',posterSrc:d.imgs.length?`img/archive/${d.imgs[0]}.jpg`:'',books};
   });
 }
 // 이달의 책은 모든 방문자에게 똑같이 보이도록 지난 책 목록(js/archive-data.js·archive-books.js)에서만 가져옴.
