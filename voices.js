@@ -12,6 +12,12 @@
    ▸ 목록이 비어 있으면 화면 확인용 "예시" 아이콘이 보입니다.
    ───────────────────────────────────────────────────────────── */
 window.CHAEGRO_VOICES = `
+# 2026-12-29 수집: 블로그 5개, 인스타 0개
+https://blog.naver.com/lutzrei/224534671142 | 더 현대 서울 블루보틀 vs 마포 채그로, 백화점 주차비 아끼려다 만원 더 쓴 썰 (내돈내산 솔.... | 슈퍼노바파워경제 | 2026-12-29 | 방문 | MjAyNjEyMjhfMTU2/MDAxNzk4NDY5ODcwODQw.z7l8RXb-PSnOEri7LP0BmEyLXxPatMvwKNNSC1O6T8kg.pMR6ND62y8v8Ua1ZkoC2AJ-xRxTTyq5X4B1LwKM4_aog.PNG/900_file_0000000007ac9209b73a0c830d81af60.png
+https://blog.naver.com/ellajoyfulgarden/224534416953 | 마포역 이자카야 마고노테, 눈 오는 날 더 낭만적인 신상 술집 2인 세트 내돈내산 후기 | 갓생엘라 | 2026-12-28 | 방문 | MjAyNjEyMjhfMTMy/MDAxNzk4NDYxNzA2Mjc2.x8YcGVTkgGCb61lqUDdd8gAz5InCAOrxbxksVh4_plIg.pnMoIpJVu6ROwmse8YK9ZErjpDmrMcRcVTNsnMMptTUg.PNG/%B4%D9%BF%EE%B7%CE%B5%E5_%285%29.png
+https://blog.naver.com/ellajoyfulgarden/224534362981 | 마포 한강뷰 카페 타이프 한강점 웨이팅 정보, 여의도 통창뷰가 예쁜 서울 실내 데이트 추천 | 갓생엘라 | 2026-12-28 | 방문 | MjAyNjEyMjhfMTcy/MDAxNzk4NDYxNjc0MDc0.rOwVQ6vmiFAdXkoO1cI6FR2rfkFksWMzFvqry61TErog.bijoWtqa0idL33D3i5XNR-F2d2gYsKdweFyzRbpFlxIg.PNG/1dcfffb7-0b80-4810-a7a5-9832a97a9ab4.png
+https://blog.naver.com/nabbongzzang/224533950090 | 올해가 가기 전에 한 일 1.이별하기 2.술취하기 | 조나뽕 | 2026-12-28 | 방문 | MjAyNjEyMjhfMjYy/MDAxNzk4NDM5MDk1OTM5.lRO8nxiShQ1ikEBv_6tVA9rxXenqewvxyXa_MYIRr30g.8wrpLpwftrN8beg_Tt44oBy5syQ30cUf0r5xLhQHLiIg.JPEG/57784c448b1093ae65c8fe153f4c5595.jpg
+https://blog.naver.com/ggm0724/224533513840 | 서울 실내 데이트 한강 야경 명소 추천 채그로 북카페 | 트래블광 | 2026-12-28 | 방문 | MjAyNjEyMjZfMjMy/MDAxNzk4MjczMTMwNzY0.H-nTd8zxTjR2jNPuHeK5ZPkPvi4xGhx3fuOOY56pblUg.M7dsqHLF5D1e0eF19fHY3FnvLpHgQY4RkjH2B3HSz1Ig.JPEG/IMG%A3%DF20261226%A3%DF171838.jpg
 # 2026-12-28 수집: 블로그 3개, 인스타 0개
 https://blog.naver.com/fuwafuwat1me/224532676161 | 마포 카페 채그로 / 통창 가득 한강뷰가 펼쳐지는 북카페 | dami | 2026-12-27 | 방문 | MjAyNjEyMjdfMjE4/MDAxNzk4MzU4ODAzNjg2.I6eH5DIDaVgfUkahrcJ3RiiEVnO9zkA1ibdfyg8Pk78g.2NzRksS7Zh-VsL9TZ88MNOJb8JTth-7q-ZFjm6GjqGQg.JPEG/IMG%A3%DF1326.jpg
 https://blog.naver.com/keainica/224532585708 | [흥부골숯불갈비] 장안동 돼지갈비 맛집 흥부골숯불갈비 장안본점 내돈내산 | 스윗쩡 | 2026-12-27 | 방문 | MjAyNjEyMjdfMjQ3/MDAxNzk4MzUyNzY3NDk3.YwS1YqFfc5uL16r98FDxt71NQUsYtWd3mtx53mM5wE0g.CM5sPvLAjKnNizcR9Gr-YgstNgV2PZ6SakHxBLuwMI4g.JPEG/KakaoTalk_20261227_145258496_02.jpg
