@@ -77,19 +77,33 @@ if(man&&!reduce){
 
 /* ── 공간 탐색: 층을 고르면 사진과 설명이 바뀜 ── */
 const FLOORS=[
-  {no:'9F',name:'서점 · 루프탑',photo:'floor-9f.jpg',desc:'책으로 둘러싸인 서점과 한강 바람이 드는 루프탑. 토요일 아침에는 독서모임이 열립니다.',do:'책 고르기 · 루프탑에서 강 바라보기 · 토요아침 독서모임',cap:'최대 50명 · 평일 서점 150,000원~'},
-  {no:'8F',name:'북카페 · 라운지 · 영감의 방',photo:'floor-8f.jpg',desc:'창가에서 커피를 마시며 책을 읽는 층. 세미나부터 소규모 회의까지 쓰임이 넓습니다.',do:'커피와 책 · 창가 자리 · 소규모 회의',cap:'8–50명 · 평일 영감의 방 18,000원~'},
-  {no:'7F',name:'플라자',photo:'floor-7f.jpg',desc:'가장 넓은 층. 강연과 북토크, 네트워킹 행사를 위한 공간입니다.',do:'강연 · 북토크 · 네트워킹',cap:'70–80명 · 평일 180,000원~'},
-  {no:'6F',name:'가든 · 가든방',photo:'floor-6f.jpg',desc:'초록이 있는 가든과 아늑한 소모임 방. 도심 속에서 잠시 숨을 고르는 자리입니다.',do:'가든 산책 · 소모임',cap:'6–70명 · 평일 가든방 12,000원~'},
-  {no:'3F',name:'영어도서관',photo:'floor-3f.jpg',desc:'원서가 꽂힌 조용한 도서관형 공간. 집중이 필요한 모임에 어울립니다.',do:'원서 읽기 · 스터디 · 조용한 모임',cap:'30–50명 · 평일 110,000원~'}
+  {no:'9F',name:'서점 · 루프탑',photos:['floors/9f-1.jpg','floors/9f-2.jpg','floors/9f-3.jpg','floors/9f-4.jpg'],photo:'floors/9f-1.jpg',desc:'책으로 둘러싸인 서점과 한강 바람이 드는 루프탑. 토요일 아침에는 독서모임이 열립니다.',do:'책 고르기 · 루프탑에서 강 바라보기 · 토요아침 독서모임',cap:'최대 50명 · 평일 서점 150,000원~'},
+  {no:'8F',name:'북카페 · 라운지 · 영감의 방',photos:['floors/8f-1.jpg','floors/8f-2.jpg','floors/8f-3.jpg','floors/8f-4.jpg'],photo:'floors/8f-1.jpg',desc:'창가에서 커피를 마시며 책을 읽는 층. 세미나부터 소규모 회의까지 쓰임이 넓습니다.',do:'커피와 책 · 창가 자리 · 소규모 회의',cap:'8–50명 · 평일 영감의 방 18,000원~'},
+  {no:'7F',name:'플라자',photos:['floors/7f-1.jpg','floors/7f-2.jpg','floors/7f-3.jpg','floors/7f-4.jpg'],photo:'floors/7f-1.jpg',desc:'가장 넓은 층. 강연과 북토크, 네트워킹 행사를 위한 공간입니다.',do:'강연 · 북토크 · 네트워킹',cap:'70–80명 · 평일 180,000원~'},
+  {no:'6F',name:'가든 · 가든방',photos:['floors/6f-1.jpg','floors/6f-2.jpg','floors/6f-3.jpg','floors/6f-4.jpg'],photo:'floors/6f-1.jpg',desc:'초록이 있는 가든과 아늑한 소모임 방. 도심 속에서 잠시 숨을 고르는 자리입니다.',do:'가든 산책 · 소모임',cap:'6–70명 · 평일 가든방 12,000원~'},
+  {no:'3F',name:'영어도서관',photos:['floors/3f-1.jpg','floors/3f-2.jpg','floors/3f-3.jpg','floors/3f-4.jpg'],photo:'floors/3f-1.jpg',desc:'원서가 꽂힌 조용한 도서관형 공간. 집중이 필요한 모임에 어울립니다.',do:'원서 읽기 · 스터디 · 조용한 모임',cap:'30–50명 · 평일 110,000원~'}
 ];
-const tabs=$$('.building [role=tab]'), photo=$('#floorPhoto');
+const tabs=$$('.building [role=tab]'), photo=$('#floorPhoto'), thumbs=$('#floorThumbs');
+// 층마다 사진 여러 장: 아래 작은 사진을 누르면 큰 사진이 바뀜 (사진 추가는 FLOORS의 photos 목록에)
+function setPhoto(name){ photo.dataset.photo=name; photo.querySelector('.ph-label').textContent=name; fillPhoto(photo,name); }
+function renderThumbs(f){
+  if(!thumbs) return;
+  const list=f.photos||[f.photo];
+  thumbs.hidden=list.length<2;
+  thumbs.innerHTML=list.map((p,i)=>`<button type="button" data-p="${p}" aria-label="${f.no} 사진 ${i+1}" aria-pressed="${i===0}"><img src="${IMG}${p.replace(/\.jpg$/,'-s.jpg')}" alt="" loading="lazy"></button>`).join('');
+}
+thumbs&&thumbs.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-p]'); if(!b||b.getAttribute('aria-pressed')==='true') return;
+  thumbs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  photo.classList.add('fade');
+  setTimeout(()=>{setPhoto(b.dataset.p); photo.classList.remove('fade');},reduce?0:180);
+});
 function showFloor(i){
   const f=FLOORS[i];
   tabs.forEach(t=>{const on=+t.dataset.floor===i; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;});
   photo.classList.add('fade');
   setTimeout(()=>{
-    photo.dataset.photo=f.photo; photo.querySelector('.ph-label').textContent=f.photo; fillPhoto(photo,f.photo);
+    setPhoto(f.photo); renderThumbs(f);
     $('#floorNo').textContent=f.no; $('#floorName').textContent=f.name; $('#floorDesc').textContent=f.desc;
     $('#floorDo').textContent=f.do; $('#floorCap').textContent=f.cap;
     photo.classList.remove('fade');
@@ -103,6 +117,7 @@ tabs.forEach((t,k)=>{
   });
 });
 FLOORS.forEach(f=>{const im=new Image(); im.src=IMG+f.photo;}); // 미리 불러오기
+renderThumbs(FLOORS[0]);
 
 /* ── 다음 독서모임: 매월 1~4번째 토요일 08:00 (5번째 토요일은 건너뜀) ── */
 (function(){
