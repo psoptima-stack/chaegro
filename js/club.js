@@ -64,16 +64,21 @@ const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 function renderReviews(){
   $('crCount').textContent=all.length;
   list.innerHTML=all.slice(0,shown).map(r=>`<li><button type="button" data-id="${esc(r.id)}">
-    <span class="cr-top"><span>${esc(r.theme)}</span><span class="st" aria-label="별점 ${r.rating}점">${stars(r.rating)}</span></span>
+    <span class="cr-top"><span>${esc(r.theme)}</span>${r.rating?`<span class="st" aria-label="별점 ${r.rating}점">${stars(r.rating)}</span>`:''}</span>
     <h4>${esc(r.title)}${r.sample?'<span class="sample">예시</span>':''}</h4>
-    <span class="bk">『${esc(r.book)}』</span>
+    ${r.book?`<span class="bk">『${esc(r.book)}』</span>`:''}
     <span class="ex">${esc(r.body.replace(/\s+/g,' ').slice(0,140))}</span>
-    <span class="mt">${esc(r.author)} · ${r.date.replaceAll('-','.')}</span></button></li>`).join('')
+    <span class="mt">${[r.author,r.date.replaceAll('-','.')].filter(Boolean).map(esc).join(' · ')}</span></button></li>`).join('')
     ||'<li class="m-empty">아직 후기가 없어요. 첫 후기를 남겨 주세요.</li>';
   more.hidden=all.length<=shown;
 }
-const load=()=>R.list({sort:'new'}).then(l=>{all=l; renderReviews();});
-load();
+const load=()=>R.list({sort:'new'}).then(l=>{all=l; renderReviews();})
+  .catch(()=>{list.innerHTML='<li class="m-empty">후기를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</li>';});
+// 구글 시트에서 받을 때는 첫 화면이 다 뜬 뒤 불러옴(첫 화면 속도 유지)
+if(R.remote){
+  list.innerHTML='<li class="m-empty">후기를 불러오는 중…</li>';
+  'requestIdleCallback' in window?requestIdleCallback(load,{timeout:3000}):setTimeout(load,2000);
+} else load();
 more.onclick=()=>{shown+=6; renderReviews();};
 
 // 닫기 버튼
@@ -97,7 +102,7 @@ form.addEventListener('submit',async e=>{
   if(f.password.length<4){ $('crErr').textContent='비밀번호는 4자 이상으로 정해 주세요.'; form.password.focus(); return; }
   $('crSubmit').disabled=true;
   try{ await R.create(f); dlg.close(); shown=Math.max(shown,6); await load(); list.querySelector('button')?.focus(); }
-  catch(_){ $('crErr').textContent='저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'; }
+  catch(err){ $('crErr').textContent=(err&&err.message&&!/fetch|error|JSON/i.test(err.message))?err.message:'저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'; }
   finally{ $('crSubmit').disabled=false; }
 });
 
@@ -106,11 +111,12 @@ const view=$('crView'); let viewing=null;
 list.addEventListener('click',async e=>{
   const b=e.target.closest('button[data-id]'); if(!b) return;
   const r=await R.get(b.dataset.id,{countView:true}); if(!r) return;
+  const info=[r.author,'모임일 '+r.date.replaceAll('-','.')].concat(r.views!=null&&!R.remote?['조회 '+r.views]:[]).filter(Boolean).map(esc).join(' · ');
   viewing=r;
-  $('crViewBody').innerHTML=`<p class="cr-top" style="color:var(--brass)"><span>${esc(r.theme)}</span><span>${stars(r.rating)}</span></p>
+  $('crViewBody').innerHTML=`<p class="cr-top" style="color:var(--brass)"><span>${esc(r.theme)}</span><span>${r.rating?stars(r.rating):''}</span></p>
     <h3 id="crViewTitle">${esc(r.title)}</h3>
-    <p class="v-meta">${esc(r.author)} · 모임일 ${r.date.replaceAll('-','.')} · 조회 ${r.views}</p>
-    <p class="v-book">『${esc(r.book)}』</p>
+    <p class="v-meta">${info}</p>
+    ${r.book?`<p class="v-book">『${esc(r.book)}』</p>`:''}
     <div class="v-body">${esc(r.body)}</div>`;
   $('crDel').hidden=!r.pw;
   view.showModal();

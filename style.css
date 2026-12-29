@@ -400,6 +400,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .wall.list .meta b{font-size:14px}
 }
 /* 독서모임 글 후기 버튼 · 목록 */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .club-voice-btn{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:7px 15px;border-radius:99px;border:1px solid var(--brass);color:#8a6a3a;background:rgba(184,146,90,.08);transition:.2s}
 .club-voice-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
 .club-voice-btn:hover{background:rgba(184,146,90,.16)}

@@ -16,6 +16,12 @@ const fmt=d=>d?d.replace(/-/g,'.'):'';
 const paras=t=>esc(t).split(/\n{2,}|\n/).filter(x=>x.trim()).map(x=>`<p>${x}</p>`).join('');
 
 function load(){
+  // 구글 시트 저장소가 있으면 거기서(새로 쓴 후기까지 바로 보임), 없으면 js/club-voices.js
+  const R=window.ReviewStore;
+  if(R&&R.remote) return R.raw().then(items=>{
+    setTotal(items.length);
+    return items.map(r=>({d:r.d,b:r.b,t:r.t,n:r.n,x:r.x}));
+  });
   if(window.CHAEGRO_CLUB_VOICES) return Promise.resolve(window.CHAEGRO_CLUB_VOICES);
   return new Promise((ok,no)=>{
     const s=document.createElement('script');
@@ -23,6 +29,13 @@ function load(){
     s.onload=()=>ok(window.CHAEGRO_CLUB_VOICES||[]); s.onerror=no;
     document.body.appendChild(s);
   });
+}
+
+// 위쪽 큰 숫자(블로그·인스타 + 독서모임) 다시 계산
+function setTotal(n){
+  btn.dataset.count=n;
+  const t=document.getElementById('voiceTotal');
+  if(t&&window.CG_WALL_TOTAL!=null) t.textContent=(window.CG_WALL_TOTAL+n).toLocaleString('ko-KR');
 }
 
 function render(){
@@ -65,7 +78,7 @@ function enter(){
   wall.hidden=true; const wp=wall.nextElementSibling; if(wp&&wp.classList.contains('wall-pager')) wp.style.display='none';
   box.hidden=false;
   if(note) note.textContent='토요일 아침 독서모임에 참여한 분들이 남긴 글입니다. 누르면 전체 글이 펼쳐집니다.';
-  if(data){ search(); return; }
+  if(data&&!(window.ReviewStore&&window.ReviewStore.remote)){ search(); return; }
   list.innerHTML='<li class="cv-empty">후기를 불러오는 중…</li>';
   load().then(d=>{
     data=d.map(r=>({...r,_s:norm([r.b,r.t,r.n,r.x].join(' '))}));
@@ -84,6 +97,11 @@ function leave(){
 }
 
 btn.addEventListener('click',()=>on?null:enter());
+// 구글 시트를 쓰면 숫자를 실제 후기 수로 맞춤(조금 늦게 받아서 첫 화면 속도 유지)
+if(window.ReviewStore&&window.ReviewStore.remote){
+  const go=()=>window.ReviewStore.raw().then(i=>setTotal(i.length)).catch(()=>{});
+  'requestIdleCallback' in window?requestIdleCallback(go,{timeout:4000}):setTimeout(go,2500);
+}
 // 전체·블로그·인스타그램이나 목록·사진을 누르면 블로그·인스타 목록으로 돌아감
 document.querySelectorAll('.wall-filter button').forEach(b=>b.addEventListener('click',leave,true));
 document.querySelectorAll('.wall-view button').forEach(b=>b.addEventListener('click',()=>{

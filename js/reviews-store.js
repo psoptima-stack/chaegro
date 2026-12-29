@@ -80,6 +80,42 @@ function cardHTML(r,href){
     </a></article>`;
 }
 
-window.ReviewStore=ReviewStore;
+/* ── 구글 시트 저장소(js/config.js 에 주소가 있으면 이쪽을 씀) ── */
+const API=window.CHAEGRO_API||'';
+let cached=null;
+const fromApi=r=>({id:r.id,theme:r.th||'',book:r.b||'',title:r.t||'',author:r.n||'',rating:+r.r||0,date:r.d||'',body:r.x||'',pw:r.own?1:null});
+async function call(body){
+  // text/plain 으로 보내야 브라우저가 사전 확인 없이 바로 보냄
+  const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const j=await res.json(); if(!j.ok) throw new Error(j.error||'error'); return j;
+}
+const RemoteStore={
+  THEMES, remote:true,
+  raw(){ // 사이트 전체가 같이 쓰는 원본 목록(한 번만 받음)
+    if(!cached) cached=fetch(API+(API.includes('?')?'&':'?')+'action=list').then(r=>r.json()).then(j=>{if(!j.ok) throw 0; return j.items;}).catch(e=>{cached=null; throw e;});
+    return cached;
+  },
+  async list({theme='',q=''}={}){
+    let l=(await this.raw()).map(fromApi);
+    if(theme) l=l.filter(r=>r.theme===theme);
+    if(q){ const k=q.toLowerCase(); l=l.filter(r=>[r.title,r.book,r.body,r.author].join(' ').toLowerCase().includes(k)); }
+    return l;
+  },
+  async get(id){ return (await this.list()).find(r=>r.id===id)||null; },
+  async create(data){
+    const j=await call({action:'create',name:data.author,password:data.password,date:data.date,theme:data.theme,book:data.book,
+      title:data.title,body:data.body,rating:data.rating,website:data.website||''});
+    if(j.item){ const items=await this.raw().catch(()=>[]); items.unshift(j.item); cached=Promise.resolve(items); }
+    return j.item?fromApi(j.item):null;
+  },
+  async remove(id,password){
+    try{ await call({action:'delete',id,password}); }catch(e){ return false; }
+    const items=await this.raw().catch(()=>[]); cached=Promise.resolve(items.filter(r=>r.id!==id));
+    return true;
+  },
+  async stats(){ const l=await this.list(); const rs=l.filter(r=>r.rating); return {count:l.length,avg:rs.length?rs.reduce((s,r)=>s+r.rating,0)/rs.length:0}; }
+};
+
+window.ReviewStore=API?RemoteStore:ReviewStore;
 window.ReviewUI={esc,stars,fmtDate,cardHTML};
 })();
