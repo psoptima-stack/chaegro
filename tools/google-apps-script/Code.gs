@@ -110,10 +110,13 @@ function list_() {
     if (Object.keys(got).length === parts) return JSON.parse(Array.from({ length: parts }, (_, i) => got['list_' + i]).join(''));
   }
   const vals = sheet_().getDataRange().getValues().slice(1);
-  const items = vals.filter(v => v[0] && String(v[8]).toUpperCase() !== 'N').map(v => ({
-    id: String(v[0]), d: fmt_(v[1]), th: String(v[2] || ''), b: String(v[3] || ''), t: String(v[4] || ''),
-    n: String(v[5] || ''), x: String(v[6] || ''), r: +v[7] || 0, own: !!v[10]
-  })).sort((a, b) => b.d.localeCompare(a.d));
+  // 모임일이 같으면 시트에서 아래쪽(나중에 쓴) 후기가 먼저
+  const items = vals.map((v, i) => [v, i]).filter(([v]) => v[0] && String(v[8]).toUpperCase() !== 'N')
+    .sort((a, b) => fmt_(b[0][1]).localeCompare(fmt_(a[0][1])) || b[1] - a[1])
+    .map(([v]) => ({
+      id: String(v[0]), d: fmt_(v[1]), th: String(v[2] || ''), b: String(v[3] || ''), t: String(v[4] || ''),
+      n: String(v[5] || ''), x: String(v[6] || ''), r: +v[7] || 0, own: !!v[10]
+    }));
   // 캐시는 한 칸에 100KB까지라 나눠서 넣음(1분)
   const str = JSON.stringify(items), size = 90000, chunk = {};
   const count = Math.ceil(str.length / size);
