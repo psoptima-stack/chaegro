@@ -12,6 +12,10 @@
    ▸ 목록이 비어 있으면 화면 확인용 "예시" 아이콘이 보입니다.
    ───────────────────────────────────────────────────────────── */
 window.CHAEGRO_VOICES = `
+# 2026-12-31 수집: 블로그 3개, 인스타 0개
+https://blog.naver.com/woaomo/224537642642 | 2026년 9월 | 520 | 2026-12-31 | 방문 | MjAyNjEyMzBfMzMg/MDAxNzk4NTg3ODAyNDQ0.1v3T4Q2MfsDGTtZm-f-LmlxP_pPccKdOghqBpvwpugQg.Eq0z7PtMVM2NufHVqxLaT02vdl54OEHUXo-pKyq4n0Ug.GIF/IMG%A3%DF5742.GIF
+https://blog.naver.com/terrawatkins/224537515725 | 마포디저트카페 카페 키노겐 쿠키랑 스콘 맛보러 들렀다가 분위기에 반한 날 | 주저리 | 2026-12-31 | 방문 | MjAyNjEyMzFfNjUg/MDAxNzk4NjYwMTk4NTgx.LRfsnXrAZAcvCOyUvhn6xs-_kCUgGJ8EekuVGh6pmvgg.nS3zxVQgHZFjXgzs2EUY-TkZPtpabak828fEVwmAAHUg.JPEG/IMG_0490.jpg
+https://blog.naver.com/comilan1/224537155005 | 마포카페/조용히 한강뷰 보며 차마시고 독서하기 좋은 채그로 북카페 | 코미의 행복일상 | 2026-12-30 | 방문 | MjAyNjEyMjlfMzEg/MDAxNzk4NTQ3ODA5MzQ1.wSIsjQqcvY1SsieyD9kVFqdEKNQpcRPaPtLZq0QUmggg.Mpltu0Vy6VtVWq7hj8CZ-rxonDF34aGHwToTT3yKVAEg.JPEG/900_20261220_115438.jpg
 # 2026-12-29 수집: 블로그 5개, 인스타 0개
 https://blog.naver.com/lutzrei/224534671142 | 더 현대 서울 블루보틀 vs 마포 채그로, 백화점 주차비 아끼려다 만원 더 쓴 썰 (내돈내산 솔.... | 슈퍼노바파워경제 | 2026-12-29 | 방문 | MjAyNjEyMjhfMTU2/MDAxNzk4NDY5ODcwODQw.z7l8RXb-PSnOEri7LP0BmEyLXxPatMvwKNNSC1O6T8kg.pMR6ND62y8v8Ua1ZkoC2AJ-xRxTTyq5X4B1LwKM4_aog.PNG/900_file_0000000007ac9209b73a0c830d81af60.png
 https://blog.naver.com/ellajoyfulgarden/224534416953 | 마포역 이자카야 마고노테, 눈 오는 날 더 낭만적인 신상 술집 2인 세트 내돈내산 후기 | 갓생엘라 | 2026-12-28 | 방문 | MjAyNjEyMjhfMTMy/MDAxNzk4NDYxNzA2Mjc2.x8YcGVTkgGCb61lqUDdd8gAz5InCAOrxbxksVh4_plIg.pnMoIpJVu6ROwmse8YK9ZErjpDmrMcRcVTNsnMMptTUg.PNG/%B4%D9%BF%EE%B7%CE%B5%E5_%285%29.png
