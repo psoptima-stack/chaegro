@@ -12,6 +12,10 @@
    ▸ 목록이 비어 있으면 화면 확인용 "예시" 아이콘이 보입니다.
    ───────────────────────────────────────────────────────────── */
 window.CHAEGRO_VOICES = `
+# 2027-01-01 수집: 블로그 3개, 인스타 0개
+https://blog.naver.com/sjcndaaa/224538470350 | 정신병이 내게로 오지도 않고 내가 정신병에게 가지도 않습니다 내가 정신병입니다 | 사랑니 | 2026-12-31 | 방문 | MjAyNjExMjFfNjUg/MDAxNzk1MTkxOTk3MjU3.YjpyPqGi5d--w01V--eLz7OmEruAKMy71VQ9wco6kFkg.rMNoHbLQtM4rR_4eGtszo_5T08osC-kbE3csTEHjPDgg.JPEG/B959D31A%A3%AD8ABB%A3%AD4A7B%A3%AD810E%A3%ADE152FDA677E6.jpg
+https://blog.naver.com/inisorbit/224538202112 | BYE 2026! INI'S AWARDS / 지극히 주관적인 올해의 어워즈 | 이니 | 2026-12-31 | 방문 | MjAyNjEyMzFfNDQg/MDAxNzk4Njk2MDUzNjMx._Htk4GHYN0KYQZvPXcKwjpJUfj4Rc2-tJupRWYGfFSsg.7w8yzkEC8EDzbTgoY6Nc_kbwQXpBXj_wAqbtPW0vKcYg.PNG/Designer_%283%29.png
+https://blog.naver.com/dbehdrb0513/224538063250 | 2027년을 맞이하며 | 댕규 | 2026-12-31 | 방문 | MjAyNjEyMzFfMjM2/MDAxNzk4Njg5MDk3MzQ3.KOgnXlFvjmhL9hvx8TLXzJrK_fIt89aXH_zAGPsVMkYg.eg91elHPxdktO9NtrZwAJPcJZcl5lk4I_-MqfoWVv8Yg.JPEG/20261231_124742.jpg
 # 2026-12-31 수집: 블로그 3개, 인스타 0개
 https://blog.naver.com/woaomo/224537642642 | 2026년 9월 | 520 | 2026-12-31 | 방문 | MjAyNjEyMzBfMzMg/MDAxNzk4NTg3ODAyNDQ0.1v3T4Q2MfsDGTtZm-f-LmlxP_pPccKdOghqBpvwpugQg.Eq0z7PtMVM2NufHVqxLaT02vdl54OEHUXo-pKyq4n0Ug.GIF/IMG%A3%DF5742.GIF
 https://blog.naver.com/terrawatkins/224537515725 | 마포디저트카페 카페 키노겐 쿠키랑 스콘 맛보러 들렀다가 분위기에 반한 날 | 주저리 | 2026-12-31 | 방문 | MjAyNjEyMzFfNjUg/MDAxNzk4NjYwMTk4NTgx.LRfsnXrAZAcvCOyUvhn6xs-_kCUgGJ8EekuVGh6pmvgg.nS3zxVQgHZFjXgzs2EUY-TkZPtpabak828fEVwmAAHUg.JPEG/IMG_0490.jpg
