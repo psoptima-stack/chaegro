@@ -12,6 +12,14 @@
    ▸ 목록이 비어 있으면 화면 확인용 "예시" 아이콘이 보입니다.
    ───────────────────────────────────────────────────────────── */
 window.CHAEGRO_VOICES = `
+# 2027-01-02 수집: 블로그 7개, 인스타 0개
+https://blog.naver.com/mik1813/224539802322 | [내돈내산] 채그로 뷰맛집 카공카페 추천 한강뷰 카페 | 영차영차 | 2027-01-01 | 방문 | MjAyNjEwMjhfMjU3/MDAxNzkzMTkzMTQyNDU0.3tYhxGCzLFOZUmsfepc5mv3li6L10eDUpCu0_M7ABgAg.EjpPM8rRlorxW3x3GihoBd2Z-IUsIw97eGUrWa_GFcYg.JPEG/IMG%A3%DF1673.JPG
+https://blog.naver.com/anigirl75/224539773875 | 2026.12.30.WED.뚜벅이 반차데이#스템프마마#북카페_채그로...뚜벅뚜벅뚜벅 | emongsk | 2027-01-01 | 방문 | MjAyNjEyMzBfMTc4/MDAxNzk4NjMzNjc4Njc4.nmPui5eHw-OmqtE9nm0JetIid-5geRq0tK21aMTGw4cg.yJsBGB0wjYd9F6OS_-VNRs_fFITbLdRhmF2MNOYG5kEg.JPEG/1798633678601.jpg
+https://blog.naver.com/eduphilosophy/224539754950 | 국내에 있는 이색 카페들.mp4 | Why지 | 2027-01-01 | 방문 | MjAyNzAxMDFfMTM3/MDAxNzk4ODA3Mzc0MTQw.zU5MwvzKa0Mo8ne4ekC_v_Vlz2etXNMRU124nQPRnxQg.STDkKatKc-qABykkKHiWoSMJ-mfgTQZshcPziu29o5Qg.JPEG/20270101_213742.jpg
+https://blog.naver.com/tank21n/224537565423 | 한강뷰 인생서점, 마포 북카페 채그로 [AI 홍보 숏폼] | 모션ai | 2027-01-01 | 방문 | 
+https://blog.naver.com/w5sel/224539553042 | 내돈내산 / 마포역 카페 혼카페 출천 채그로 / 조용히 멍때리기 좋은 한강뷰 북카페 채그로 | 이음 | 2027-01-01 | 방문 | MjAyNjEyMTdfMTQ1/MDAxNzk3NDg1MTAzMjU3.GY1nQ8BTHmi6M5djg18KF6gisVsMdk_wTC2v_qayfosg.5cD7vZpnyV6vnYcHQeY9Ujpx8AiBKCbHyXeSl-NGCwAg.JPEG/IMG%A3%DF7510.jpg
+https://blog.naver.com/onesaint2/224539480471 | 마포역에서 만난 서점 북까페 채그로 | onesaint | 2027-01-01 | 방문 | MjAyNzAxMDFfMjYw/MDAxNzk4Nzg5ODIyMjkx.WXumyBkBd4qx2eJAylqPnfZT-QyYylmv6aQxLDl8qMgg.y1R49Msn3sODHRraMNQ7WUvHTKSiq8-MEg5P-nf2sywg.JPEG/900_20270101_162501.jpg
+https://blog.naver.com/psoyun0528/224539406948 | 12월의 나 | 핫뚜 | 2027-01-01 | 방문 | MjAyNjEyMjlfMjY3/MDAxNzk4NDc1Njk5ODY4.2FmvXDtRQxsdJV6ittZ_RpFZ4vaw15f_fcvUNPLDoxIg.W8Z9ulWZLQARExTXHn72t3B4GOdE3GiDuo2OOPY-sUgg.JPEG/IMG%A3%DF8059.JPG
 # 2027-01-01 수집: 블로그 3개, 인스타 0개
 https://blog.naver.com/sjcndaaa/224538470350 | 정신병이 내게로 오지도 않고 내가 정신병에게 가지도 않습니다 내가 정신병입니다 | 사랑니 | 2026-12-31 | 방문 | MjAyNjExMjFfNjUg/MDAxNzk1MTkxOTk3MjU3.YjpyPqGi5d--w01V--eLz7OmEruAKMy71VQ9wco6kFkg.rMNoHbLQtM4rR_4eGtszo_5T08osC-kbE3csTEHjPDgg.JPEG/B959D31A%A3%AD8ABB%A3%AD4A7B%A3%AD810E%A3%ADE152FDA677E6.jpg
 https://blog.naver.com/inisorbit/224538202112 | BYE 2026! INI'S AWARDS / 지극히 주관적인 올해의 어워즈 | 이니 | 2026-12-31 | 방문 | MjAyNjEyMzFfNDQg/MDAxNzk4Njk2MDUzNjMx._Htk4GHYN0KYQZvPXcKwjpJUfj4Rc2-tJupRWYGfFSsg.7w8yzkEC8EDzbTgoY6Nc_kbwQXpBXj_wAqbtPW0vKcYg.PNG/Designer_%283%29.png
